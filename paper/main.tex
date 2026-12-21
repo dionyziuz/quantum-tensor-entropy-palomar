@@ -747,26 +747,56 @@ To illustrate the geometric behavior of Crofton entanglement capacity on physica
   w_{2\mathrm{D}}(L) &:= \frac{1}{4}\int_{S^1} \mathrm{sepWidth}_{1\mathrm{D}}(i \mapsto \langle u, x_i \rangle, L)\,d\theta(u), \\
   w_{3\mathrm{D}}(L) &:= \frac{1}{2\pi}\int_{S^2} \mathrm{sepWidth}_{1\mathrm{D}}(i \mapsto \langle u, x_i \rangle, L)\,d\Omega(u),
 \end{align*}
-matching Definition~\ref{def:crofton-square} on the 2D unit square ($w_1 = 1 - \frac{\sqrt{2}}{2}$, $w_2 = \sqrt{2} - 1$). For $N > 4$, we report the \emph{raw} (un-filtered) graph-state Crofton entanglement $\Phi_{\mathrm{QTE}}(G) := \sum_{\{L,L^c\}} w(L)\,S(L; |G\rangle)$ (computed exactly via the $\mathbb{F}_2$-rank of the cross-cut adjacency submatrix $A_{L, L^c}$), and compare it with the Crofton-weighted \emph{homologous Ryu--Takayanagi min-cut bound} $\Phi_{\mathrm{RT}}(G) := \sum_{\{L,L^c\}} w(L)\,\mathrm{Area}_{\min}(G; L)$, where attaching a unit-capacity boundary leg of bond dimension $2$ to each vertex $v \in V$ and assigning bond dimension $2$ to each coupler edge $e \in E$ gives $\mathrm{Area}_{\min}(G; L) = \min_{A \subseteq V}(|L \triangle A| + |E(A, V \setminus A)|)$ as in Definition~\ref{def:tn}. Table~\ref{tab:chip-topologies} and Figure~\ref{fig:chip} summarize these benchmarks, explicitly distinguishing the \textbf{Lean~4 machine-checked 4-site plaquette theorem} ($2 \times 2$ square plaquette $\Cluster = 2\sqrt{2}$, Theorem~\ref{thm:1.8}) from the \textbf{numerical graph-state scaling benchmarks} on larger lattices ($N = 8$ to $21$ qubits).
+matching Definition~\ref{def:crofton-square} on the 2D unit square ($w_1 = 1 - \frac{\sqrt{2}}{2}$, $w_2 = \sqrt{2} - 1$). For $N > 4$, we report the \emph{raw} (un-filtered) graph-state Crofton entanglement $\Phi_{\mathrm{QTE}}(G) := \sum_{\{L,L^c\}} w(L)\,S(L; |G\rangle)$ (computed exactly via the $\mathbb{F}_2$-rank of the cross-cut adjacency submatrix $A_{L, L^c}$), and compare it with the Crofton-weighted \emph{homologous Ryu--Takayanagi min-cut bound} $\Phi_{\mathrm{RT}}(G) := \sum_{\{L,L^c\}} w(L)\,\mathrm{Area}_{\min}(G; L)$, where attaching a unit-capacity boundary leg of bond dimension $2$ to each vertex $v \in V$ and assigning bond dimension $2$ to each coupler edge $e \in E$ gives $\mathrm{Area}_{\min}(G; L) = \min_{A \subseteq V}(|L \triangle A| + |E(A, V \setminus A)|)$ as in Definition~\ref{def:tn}. Table~\ref{tab:chip-topologies}, Table~\ref{tab:beyond-planar}, and Figure~\ref{fig:chip} summarize our benchmarks from unit cells ($N = 4$ to $21$) up to processor scale ($N = 49$ to $135$) and non-planar 105-qubit designs, explicitly distinguishing the \textbf{Lean~4 machine-checked 4-site plaquette theorem} ($2 \times 2$ square plaquette $\Cluster = 2\sqrt{2}$, Theorem~\ref{thm:1.8}) from the \textbf{exact numerical graph-state scaling benchmarks} on larger lattices ($N \ge 16$).
 
 \begin{table}[t]
 \centering
-\caption{Crofton-weighted raw graph-state entanglement capacity $\Phi_{\mathrm{QTE}}$ and homologous Ryu--Takayanagi (RT) min-cut bound $\Phi_{\mathrm{RT}}$ for canonical 2D and 3D quantum processor layouts with unit nearest-neighbor coupler spacing. The $2\times 2$ square plaquette ($\Cluster$) is machine-checked in Lean~4 (Theorem~\ref{thm:1.8}); all larger lattices ($N \ge 8$) are numerical graph-state scaling benchmarks, not Lean-verified theorems.}
+\caption{Crofton-weighted raw graph-state entanglement capacity $\Phi_{\mathrm{QTE}}$ and homologous Ryu--Takayanagi (RT) min-cut bound $\Phi_{\mathrm{RT}}$ from unit cells ($N = 4$--$21$) to processor scale ($N = 49$--$135$) with unit nearest-neighbor coupler spacing. Only the $2\times 2$ square plaquette ($\Cluster$) is machine-checked in Lean~4 (Theorem~\ref{thm:1.8}); all larger lattices ($N \ge 16$) are exact numerical graph-state benchmarks, not Lean-verified theorems.}
 \label{tab:chip-topologies}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{l c c c c c c l}
 \toprule
 \textbf{Processor Topology} & $N$ & $|E|$ & $\Phi_{\mathrm{QTE}}$ & $\Phi_{\mathrm{QTE}}/N$ & $\Phi_{\mathrm{RT}}$ & \textbf{RT Sat.} & \textbf{Provenance} \\
 \midrule
+\multicolumn{8}{l}{\emph{Unit-Cell Baselines ($N = 4$--$21$)}} \\
 2D Square Plaquette ($2\times 2$, $\Cluster$) & 4 & 4 & $2.8284$ & $0.7071$ & $2.8284$ & $100.0\%$ & Lean 4 exact (Thm.~\ref{thm:1.8}) \\
-2D Square Grid ($3\times 3$) & 9 & 12 & $8.4853$ & $0.9428$ & $9.6569$ & $87.9\%$ & Exact numerical scaling \\
-2D Square Grid ($4\times 4$, Sycamore/Willow) & 16 & 24 & $16.9706$ & $1.0607$ & $20.9443$ & $81.0\%$ & Exact numerical scaling \\
-IBM Heavy-Hex (1-cell, 12q) & 12 & 12 & $11.1962$ & $0.9330$ & $11.1962$ & $100.0\%$ & Exact numerical scaling \\
+2D Square Grid ($4\times 4$) & 16 & 24 & $16.9706$ & $1.0607$ & $20.9443$ & $81.0\%$ & Exact numerical scaling \\
 IBM Heavy-Hex (2-cell, 21q) & 21 & 22 & $20.1244$ & $0.9583$ & $20.9282$ & $96.2\%$ & Exact numerical scaling \\
-Triangular Lattice ($3\times 3$, 9q) & 9 & 16 & $8.2915$ & $0.9213$ & $9.4641$ & $87.6\%$ & Exact numerical scaling \\
 Triangular Lattice ($4\times 4$, 16q) & 16 & 33 & $16.8167$ & $1.0510$ & $22.9979$ & $73.1\%$ & Exact numerical scaling \\
-3D Bilayer Square ($2\times 2\times 2$, 8q) & 8 & 12 & $6.6495$ & $0.8312$ & $6.9282$ & $96.0\%$ & Exact numerical scaling \\
 3D Bilayer Square ($3\times 3\times 2$, 18q) & 18 & 33 & $18.7858$ & $1.0437$ & $21.9443$ & $85.6\%$ & Exact numerical scaling \\
+\midrule
+\multicolumn{8}{l}{\emph{Processor-Scale Lattices ($N = 49$--$135$)}} \\
+2D Square Grid ($7\times 7$, Sycamore-class) & 49 & 84 & $59.397$ & $1.2122$ & $80.396$ & $73.9\%$ & Exact numerical scaling \\
+2D Square Grid (105q, Willow-class) & 105 & 189 & $133.685$ & $1.2732$ & $184.059$ & $72.6\%$ & Exact numerical scaling \\
+IBM Heavy-Hex ($3\times 3$ cells, 68q) & 68 & 76 & $67.694$ & $0.9955$ & $74.124$ & $91.3\%$ & Exact numerical scaling \\
+IBM Heavy-Hex ($5\times 4$ cells, 135q, Eagle-class) & 135 & 154 & $136.047$ & $1.0078$ & $151.321$ & $89.9\%$ & Exact numerical scaling \\
+Triangular Lattice ($10\times 10$, 100q) & 100 & 261 & $130.855$ & $1.3085$ & $236.256$ & $55.4\%$ & Exact numerical scaling \\
+3D Bilayer Square ($7\times 7\times 2$, 98q) & 98 & 217 & $125.403$ & $1.2796$ & $187.762$ & $66.8\%$ & Exact numerical scaling \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Beyond-planar 105-qubit frontier comparing per-qubit capacity ($\Phi_{\mathrm{QTE}}/N$), per-coupler efficiency ($\Phi_{\mathrm{QTE}}/|E|$), per-unit-wire-length efficiency ($\Phi_{\mathrm{QTE}}/L_{\mathrm{wire}}$), and exact homologous RT saturation (all rows are exact numerical noiseless graph-state benchmarks).}
+\label{tab:beyond-planar}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l c c c c c c}
+\toprule
+\textbf{Topology / Coupling Design} & $N$ & $|E|$ & $\Phi_{\mathrm{QTE}}/N$ & $\Phi_{\mathrm{QTE}}/|E|$ & $\Phi_{\mathrm{QTE}}/L_{\mathrm{wire}}$ & \textbf{RT Sat.} \\
+\midrule
+IBM Heavy-Hex ($5\times 4$, girth 12) & 135 & 154 & $1.0078$ & $0.8834$ & $0.8834$ & $89.9\%$ \\
+2D Honeycomb (girth 6) & 108 & 142 & $1.1419$ & $0.8685$ & $0.8685$ & $88.2\%$ \\
+Willow 105q (Pure 2D Square) & 105 & 189 & $1.2732$ & $0.7073$ & $0.7073$ & $72.6\%$ \\
+Willow $+$ $20\%$ Diag $(1,1)$ [triangles] & 105 & 227 & $1.2898$ & $0.5966$ & $0.5579$ & $60.4\%$ \\
+Willow $+$ $20\%$ Knight $(2,1)$ [bipartite] & 105 & 227 & $1.4174$ & $0.6556$ & $0.5432$ & $60.9\%$ \\
+Same deg-4: $25\%$ Knight swap [bipartite] & 105 & 189 & $1.3719$ & $0.7622$ & $0.5830$ & $70.0\%$ \\
+Same deg-4: $50\%$ Knight swap [bipartite] & 105 & 189 & $1.5370$ & $0.8539$ & $0.5704$ & $70.8\%$ \\
+Pure Knight ($\deg \le 4$) [bipartite] & 105 & 189 & $2.1213$ & $1.1785$ & $0.5270$ & $71.4\%$ \\
+Willow $+$ $10\%$ qLDPC chords & 105 & 208 & $1.5688$ & $0.7919$ & $0.6299$ & $66.5\%$ \\
+Willow $+$ $20\%$ qLDPC chords & 105 & 227 & $1.9841$ & $0.9178$ & $0.6060$ & $68.1\%$ \\
+105q 4-Reg Expander (Neutral-Atom) & 105 & 210 & $3.7443$ & $1.8722$ & $0.3546$ & $96.4\%$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -774,10 +804,17 @@ Triangular Lattice ($4\times 4$, 16q) & 16 & 33 & $16.8167$ & $1.0510$ & $22.997
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/fig3_chip_topology_crofton.pdf}
-\caption{Quantum-chip topology Crofton entanglement capacity $\Phi_{\mathrm{QTE}}$ versus holographic Ryu--Takayanagi min-cut bound $\Phi_{\mathrm{RT}}$ across 2D square, heavy-hex, triangular, and 3D bilayer processor layouts (Table~\ref{tab:chip-topologies}). The $2 \times 2$ square plaquette is Lean~4 certified (Theorem~\ref{thm:1.8}); larger grids are exact numerical scaling benchmarks.}
+\includegraphics[width=0.96\linewidth]{figures/fig3_chip_topology_crofton.pdf}
+\caption{(a)~Scaling of per-qubit raw graph-state Crofton capacity $\Phi_{\mathrm{QTE}}/N$ versus homologous RT saturation from unit cells ($N = 16$--$21$) to processor scale ($N = 49$--$135$), highlighting the planar triangle-free Pareto knee at 105q 2D Square (Table~\ref{tab:chip-topologies}). (b)~105-qubit beyond-planar frontier comparing local diagonal couplers, bipartite $(\pm 2,\pm 1)$ knight airbridges, qLDPC chords, and a 4-regular neutral-atom expander (Table~\ref{tab:beyond-planar}).}
 \label{fig:chip}
 \end{figure}
+
+Three structural conclusions emerge from Tables~\ref{tab:chip-topologies}--\ref{tab:beyond-planar} and Figure~\ref{fig:chip}:
+\begin{enumerate}
+  \item \textbf{Planar Pareto knee (Euler's formula):} Every triangle-free planar graph has average degree strictly below $4$, placing the 105q 2D Square lattice ($1.2732$~bits/q, $+26.3\%$ over 135q Heavy-Hex) at the planar triangle-free ceiling. Adding further planar couplers inevitably creates triangles (3-cycles) that induce $\mathbb{F}_2$-rank collisions across linear cuts: 100q Triangular adds $+45\%$ more couplers per qubit for only $+2.8\%$ additional per-qubit capacity ($1.3085$~bits/q) while crashing RT saturation to $55.4\%$.
+  \item \textbf{Bipartite parity versus wire-length tax:} Leaving planarity while preserving bipartiteness avoids odd-cycle collisions. At the exact same coupler count ($|E| = 189$, maximum degree $4$), replacing nearest-neighbor edges by bipartite $(\pm 2, \pm 1)$ knight airbridges increases per-qubit capacity over Willow by $+20.7\%$ ($50\%$ swap, $1.5370$~bits/q) up to $+66.6\%$ (pure knight, $2.1213$~bits/q), and adding $20\%$ knight couplers outperforms adding $20\%$ diagonal $(1,1)$ couplers by $8.7\times$ per added coupler ($+11.3\%$ vs.\ $+1.3\%$). Conversely, when normalized by \emph{total Euclidean wire length} ($\Phi_{\mathrm{QTE}}/L_{\mathrm{wire}}$), planar nearest-neighbor layouts ($0.7073$--$0.8834$) remain optimal because non-local couplers pay a geometric routing-length tax ($0.5270$--$0.6299$ for knight/qLDPC, $0.3546$ for the 4-regular expander).
+  \item \textbf{Noiseless and QEC scope caveats:} All entries in Tables~\ref{tab:chip-topologies}--\ref{tab:beyond-planar} are noiseless pure stabilizer graph-state benchmarks, not noisy circuit fidelities or fault-tolerant QEC thresholds. In hardware, higher spatial entanglement capacity must be traded against crosstalk, airbridge yield, and gate clock rates (for example, neutral-atom 4-regular expanders achieve $\approx 3\times$ higher spatial capacity than 105q 2D Square while operating at slower Rydberg/shuttling clock speeds).
+\end{enumerate}
 
 % =============================================================================
 \section{Lean 4 Formalization and Verification Scope}
