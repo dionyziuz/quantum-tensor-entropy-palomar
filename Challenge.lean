@@ -212,10 +212,10 @@ def homologousCuts {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E] [Decida
 
 lemma homologousCuts_nonempty {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
     {d : Fin 4 → ℕ} (N : TensorNetwork V E d) (hinj : Function.Injective N.bdry)
-    (L : Finset (Fin 4)) : (homologousCuts N L).Nonempty := by
-  refine ⟨L.image N.bdry, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun s => ?_⟩⟩
-  simp only [Finset.mem_image]
-  exact ⟨fun ⟨t, ht, hts⟩ => hinj hts ▸ ht, fun hs => ⟨s, hs, rfl⟩⟩
+    (L : Finset (Fin 4)) : (homologousCuts N L).Nonempty :=
+  ⟨L.image N.bdry, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun s =>
+    ⟨fun h => (Finset.mem_image.mp h).elim fun _ h' => hinj h'.2 ▸ h'.1,
+     fun hs => Finset.mem_image.mpr ⟨s, hs, rfl⟩⟩⟩⟩
 
 def rtMinCutBond {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
     {d : Fin 4 → ℕ} (N : TensorNetwork V E d) (hinj : Function.Injective N.bdry)
@@ -248,7 +248,7 @@ def ame43Net : TensorNetwork (Fin 5) (Fin 4) (fun _ => 3) where
       have hkv : k.castSucc = v := Fin.ext rfl
       simp only [h, ↓reduceDIte]
       rw [hα k (Or.inl hkv), hx k hkv]
-    · have hv4 : v = 4 := Fin.ext (by omega)
+    · have hv4 : v = 4 := Fin.ext (Nat.le_antisymm (Nat.lt_succ_iff.mp v.isLt) (Nat.not_lt.mp h))
       simp only [h, ↓reduceDIte]
       exact congrArg AME43 (funext fun e => hα e (Or.inr hv4.symm))
 
@@ -321,7 +321,7 @@ def directSum {dim₁ dim₂ : Fin 4 → ℕ} (T₁ : Tensor 4 dim₁) (T₂ : T
     if h₁ : ∀ s : Fin 4, (idx s).val < dim₁ s then
       T₁ (fun s => ⟨(idx s).val, h₁ s⟩)
     else if h₂ : ∀ s : Fin 4, dim₁ s ≤ (idx s).val then
-      T₂ (fun s => ⟨(idx s).val - dim₁ s, by have hlt : (idx s).val < dim₁ s + dim₂ s := (idx s).isLt; have hge := h₂ s; omega⟩)
+      T₂ (fun s => ⟨(idx s).val - dim₁ s, Nat.sub_lt_left_of_lt_add (h₂ s) (idx s).isLt⟩)
     else 0
 
 noncomputable def sepWidth1D {N : ℕ} (f : Fin N → ℝ) (L : Finset (Fin N)) : ℝ :=
