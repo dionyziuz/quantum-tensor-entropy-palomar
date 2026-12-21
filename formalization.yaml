@@ -37,7 +37,10 @@ project:
     R^d regularized Crofton capacity over arbitrary finite placements x : Fin N -> (Fin d -> R)
     and finite nonnegative direction measures (dirs, mu) for nonzero tensors T, U (existence,
     cut-rank upper bound, power homogeneity, superadditivity, exact additivity on cut-rank-tight
-    and full-dimension-tight tensors, diagonal evaluation, and unit-square mean width 2), and
+    tensors (Part 3) and on full-dimension-tight tensors (Part 4, using prod_{s in L} d(s) rather
+    than min, hence non-trivial on balanced-cut geometries such as N = 2 Bell pairs and collapsing
+    to d = (1, ..., 1) on convex N >= 3 placements with positive singleton weights), diagonal
+    evaluation, and unit-square segment-normalized mean width 2), and
     explicit SVD-whitening zero-gap / single-copy additivity benchmarks for arbitrary nonzero
     4-partite tensors on any single cut (c >= 0) and for nonzero bipartite products
     bipartiteProd M01 M23 on any nonnegative weight function w supported on the 5-cut laminar
@@ -73,11 +76,12 @@ sources:
       comprise Group II (Theorems 2.1-2.8, Fekete/Strassen/CVZ structural framework), classical
       benchmark entries in Theorem 1.8 (GHZ_4, Cluster4, AME43), Theorem 4.1 (Crofton-weighted
       formalization of the tensor-network min-cut and AME saturation bound of Pastawski et al.
-      2015, Hayden et al. 2016, and Czech et al. 2015), and Theorem 4.3 (elementary single-cut
-      SVD whitening and decoupled bipartite-product laminar baseline); (b) Program-specific
+      2015, Hayden et al. 2016, and Czech et al. 2015), standard diagonal and unit-square
+      mean-width evaluations in Theorem 4.2(5)-(6), and Theorem 4.3 (elementary single-cut SVD
+      whitening and decoupled bipartite-product laminar baseline); (b) Program-specific
       crossing-cut contributions comprise Theorems 1.1-1.7 and 3.1-3.6 together with the
-      general-R^d discretized Crofton lifting in Theorem 4.2. Wider literature priority outside
-      the cited references is unknown.
+      general-R^d discretized Crofton lifting in Theorem 4.2(1)-(4). Wider literature priority
+      outside the cited references is unknown.
   - title: "The asymptotic spectrum of tensors"
     authors:
       - "Volker Strassen"
@@ -95,11 +99,12 @@ sources:
       - "Jeroen Zuiddam"
     id: "https://doi.org/10.1090/jams/996"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
       J. Amer. Math. Soc. 36 (2023), 31-79 (arXiv:1709.07851). Constructs universal quantum
-      functionals from commuting 1-body marginals, providing the laminar/1-body baseline
-      contrasted with non-laminar crossing-cut Crofton entanglement in Groups I-IV.
+      functionals from commuting 1-body marginals, providing the structural framework adapted in
+      Group II and the 1-body flattening-rank special case in Theorem 4.3(1), contrasted with
+      non-laminar crossing-cut Crofton entanglement in Groups I-IV.
   - title: "Holographic Derivation of Entanglement Entropy from the anti-de Sitter Space/Conformal Field Theory Correspondence"
     authors:
       - "Shinsei Ryu"
@@ -131,11 +136,11 @@ sources:
       - "John Preskill"
     id: "https://doi.org/10.1007/JHEP06(2015)149"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
       JHEP 06 (2015), 149 (arXiv:1503.06237). Links perfect / absolutely maximally entangled
-      (AME) tensors to holographic tensor-network codes, motivating the AME43 RT-saturation
-      theorem in Theorem 4.1.
+      (AME) tensors to holographic tensor-network codes, providing the AME43 RT-saturation
+      framework adapted in Theorem 4.1(2).
   - title: "Holographic duality from random tensor networks"
     authors:
       - "Patrick Hayden"
@@ -146,7 +151,7 @@ sources:
       - "Zhao Yang"
     id: "https://doi.org/10.1007/JHEP11(2016)009"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
       JHEP 11 (2016), 009 (arXiv:1601.01694). Establishes the finite tensor-network min-cut upper
       bound formalized under Crofton weights in Theorem 4.1(1).
@@ -154,26 +159,35 @@ sources:
     authors:
       - "OpenAI"
     year: 2026
-    id: "https://github.com/openai/math"
+    id: "https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026"
     type: "paper"
-    relationship: "background"
+    relationship: "independently-proves"
     note: >-
       November 24, 2026 preprint introducing Euclidean tensor prices and convex-hull mean-width
       functionals in the asymptotic spectrum of tensors; motivated the present program's
       unit-square and general-R^d Crofton entanglement functionals. Standard diagonal and
-      mean-width evaluations (Theorems 2.2 and 4.2(5)-(6)) are independently re-derived in pure
-      quantum information theory terms. This repository is 100% standalone Lean 4 + Mathlib with
-      zero external Lean imports.
+      unit-square mean-width evaluations (Theorems 2.2 and 4.2(5)-(6)) independently prove
+      analogous evaluations in pure quantum information theory terms. This repository is 100%
+      standalone Lean 4 + Mathlib with zero external Lean imports or copied code.
 
 related_formalizations:
   - id: "https://github.com/dionyziuz/proof_harness"
     relationship: "adapts"
     note: >-
-      Author's MIT-licensed human-in-the-loop Lean 4 proving-harness repository (commit d46729e)
-      used during exploratory proof engineering; this standalone repository hosts the tree-shaken
-      minimal transitive closure (internal helpers reside in privately imported Solution.Part1..4
-      submodules and are not re-exported by Solution.lean, while Solution.Defs is publicly
-      imported) and clean public QTE interface.
+      Author's MIT-licensed human-in-the-loop Lean 4 proving-harness repository
+      (commit d46729e10d4217ec554d3232f2b4b431b5e56893) used during exploratory proof
+      engineering; this standalone repository hosts the tree-shaken minimal transitive closure
+      (internal helpers reside in privately imported Solution.Part1..4 submodules and are not
+      re-exported by Solution.lean, while Solution.Defs is publicly imported) and clean public
+      QTE interface.
+  - id: "https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026"
+    relationship: "independent"
+    note: >-
+      Apache-2.0-licensed Lean 4 formalization accompanying OpenAI's November 24, 2026 preprint
+      on Euclidean tensor prices and mean-width functionals (cataloged via
+      lean/formalization.yaml in that directory). Independent formalization in pure quantum
+      information theory terms: zero Lean code, definitions, or proof scripts were copied or
+      imported from openai/math.
 
 status:
   scope: >-
@@ -183,9 +197,13 @@ status:
     unnecessarySeqFocus, unreachableTactic — disabled in Solution/Part1..4.lean), and only Lean's
     three standard axioms ([propext, Quot.sound, Classical.choice]). Explicit scope boundaries:
     (1) Theorem 4.2 (general_Rd_reg_additive) establishes exact regularized tensor-product
-    additivity for nonzero cut-rank-tight and full-dimension-tight tensors over arbitrary finite
-    placements x : Fin N -> (Fin d -> R) and finite nonnegative direction measures (dirs, mu),
-    not for arbitrary non-rank-tight tensors;
+    additivity for nonzero cut-rank-tight (Part 3) and full-dimension-tight (Part 4) tensors over
+    arbitrary finite placements x : Fin N -> (Fin d -> R) and finite nonnegative direction measures
+    (dirs, mu), not for arbitrary non-rank-tight tensors; moreover, because Part (4) uses
+    prod_{s in L} d(s) rather than min(prod_{s in L} d(s), prod_{s notin L} d(s)) under
+    complement-symmetric Crofton weights, Part (4) is non-trivial only on balanced-cut geometries
+    (e.g., N = 2 Bell pairs) and collapses to trivial d = (1, ..., 1) tensors on convex N >= 3
+    placements with positive singleton weights;
     (2) Theorem 4.3 (laminar_zero_gap) is an explicit SVD-whitening benchmark establishing zero
     regularization gap and single-copy additivity for arbitrary nonzero 4-partite tensors on any
     single cut (c >= 0), and for nonzero bipartite product tensors bipartiteProd M01 M23 on any
@@ -257,11 +275,19 @@ fidelity:
     regSquareCroftonSup T as k -> infinity via Fekete's lemma.
     (3) Theorem 4.2 (general_Rd_reg_additive) uses finite direction sets dirs : Finset (Fin d -> R)
     with nonnegative weights mu : (Fin d -> R) -> R (discretized Crofton measure) and proves
-    exact additivity on cut-rank-tight and full-dimension-tight tensors.
+    exact additivity on cut-rank-tight (Part 3) and full-dimension-tight (Part 4) tensors; Part (4)
+    writes prod_{s in L} d(s) rather than min(prod_{s in L} d(s), prod_{s notin L} d(s)), so it is
+    non-trivial on balanced-cut geometries and collapses to d = (1, ..., 1) on convex N >= 3
+    placements with positive singleton weights.
     (4) Theorem 4.3 (laminar_zero_gap) covers arbitrary nonzero 4-partite tensors on single-cut
     weights (c >= 0) and nonzero bipartite products bipartiteProd M01 M23 on any nonnegative
     weight function w supported on the 5-cut laminar tree laminarTreeCuts = {{0}, {1}, {2}, {3},
     {0, 1}}.
+    (5) Minor specification conventions: QTE.regZeta 0 = 2^0 = 1 in Lean vs. piecewise 0 in
+    paper/main.tex Definition 1.3 (Theorems 3.3-3.4 evaluate regZeta solely on nonzero tensors),
+    and QTE.reg_mono (Theorem 2.3) formalizes square local matrices Matrix (Fin (dim s)) (Fin (dim s)) C
+    (rectangular Strassen restrictions follow from elementary zero-padding invariance proved in
+    paper/main.tex Appendix A).
 
 review:
   status: "self-assessed"
@@ -402,7 +428,14 @@ alignment:
       lean: "QTE.general_Rd_reg_additive"
       module: "Challenge"
       status: "proved"
-      note: "For any finite placement x : Fin N -> (Fin d -> R), finite direction set dirs, and nonnegative weights mu on dirs, and for all nonzero tensors T, U: proves convergence of regCroftonSupRd, cutRankBoundRd upper bound, power homogeneity, superadditivity, exact additivity on cut-rank-tight and full-dimension-tight tensors, exact diagonal evaluation for q >= 1, and unit-square total mean width 2."
+      note: >-
+        For any finite placement x : Fin N -> (Fin d -> R), finite direction set dirs, and nonnegative
+        weights mu on dirs, and for all nonzero tensors T, U: proves convergence of regCroftonSupRd,
+        cutRankBoundRd upper bound, power homogeneity, superadditivity, exact additivity on
+        cut-rank-tight (Part 3) and full-dimension-tight (Part 4; uses prod_{s in L} d(s) rather than
+        min, so non-trivial on balanced-cut geometries and collapsing to d = (1, ..., 1) on convex
+        N >= 3 placements with positive singleton weights) tensors, exact diagonal evaluation for
+        q >= 1, and unit-square segment-normalized total mean width 2.
     - source: "Theorem 4.3 — Laminar zero-gap and single-copy additivity benchmark"
       lean: "QTE.laminar_zero_gap"
       module: "Challenge"

@@ -59,7 +59,7 @@
 \maketitle
 
 \begin{abstract}
-We introduce and formally analyze the Quantum Tensor Entropy (QTE) framework, attaching a Crofton-weighted von Neumann cut entanglement capacity to multipartite complex tensors embedded in finite Euclidean geometries. On the 4-corner unit square --- the minimal non-laminar configuration with crossing 2-body cuts --- we study the supremum over invertible local linear filters (SLOCC) of the planar Crofton cut entropy and its multi-copy regularization. First, we prove that crossing cuts break single-copy tensor-product additivity: for the crossing-Bell superposition Bmix, the single-copy capacity is at most 2.21 bits while two copies strictly exceed 4.44 bits (a strict gap exceeding 0.02 bits). We also prove strict phase sensitivity under a relative imaginary phase, zero-gap cross-tensor catalysis between W4 and Bmix, the exact regularized capacity of the non-rank-tight 4-qubit W state, and a strict regularized hierarchy spanning W4, GHZ4, Bmix, Cluster4, and AME(4,3). Second, we formalize Fekete convergence, SLOCC monotonicity, power homogeneity, superadditivity, cut-rank-tight additivity, and direct-sum log-sum-exp super-additivity. Third, we prove beyond-rank-tight additivity for W4 tensored with 1-body full-dimension-tight, 2-body cut-rank-tight factors, exact direct-sum additivity on crossing diagonal qudit Bell pairs for all local dimensions, and a non-trivial sub-naive upper bound on crossing adjacent-edge direct sums. Fourth, we formalize a finite holographic Ryu-Takayanagi min-cut bound saturated by AME(4,3), general Euclidean regularization, and single-cut and bipartite-product laminar zero-gap benchmarks. All 25 theorems are stated in Challenge.lean and machine-checked in Lean 4 and Mathlib in Solution.lean with zero sorry placeholders and strictly standard axioms.
+We introduce and formally analyze the Quantum Tensor Entropy (QTE) framework, attaching a Crofton-weighted von Neumann cut entanglement capacity to multipartite complex tensors embedded in finite Euclidean geometries. On the 4-corner unit square --- the minimal non-laminar configuration with crossing 2-body cuts --- we study the supremum over invertible local linear filters (SLOCC) of the planar Crofton cut entropy and its multi-copy regularization. First, we prove that crossing cuts break single-copy tensor-product additivity: for the crossing-Bell superposition Bmix, the single-copy capacity is at most 2.21 bits while two copies strictly exceed 4.44 bits (a strict gap exceeding 0.02 bits). We also prove strict phase sensitivity under a relative imaginary phase, zero-gap cross-tensor catalysis between W4 and Bmix, the exact regularized capacity of the non-rank-tight 4-qubit W state, and a strict regularized partial-order hierarchy spanning W4, GHZ4, Bmix, Cluster4, and AME(4,3). Second, we formalize Fekete convergence, SLOCC monotonicity, power homogeneity, superadditivity, cut-rank-tight additivity, and direct-sum log-sum-exp super-additivity. Third, we prove beyond-rank-tight additivity for W4 tensored with 1-body full-dimension-tight, 2-body cut-rank-tight factors, exact direct-sum additivity on crossing diagonal qudit Bell pairs for all local dimensions q >= 1, and a non-trivial sub-naive upper bound on crossing adjacent-edge direct sums. Fourth, we formalize a finite holographic Ryu-Takayanagi min-cut bound saturated by AME(4,3), general Euclidean regularization, and single-cut and bipartite-product laminar zero-gap benchmarks. All 25 theorems are stated in Challenge.lean and machine-checked in Lean 4 and Mathlib in Solution.lean with zero sorry placeholders and strictly standard axioms.
 \end{abstract}
 
 \tableofcontents
@@ -71,15 +71,15 @@ We introduce and formally analyze the Quantum Tensor Entropy (QTE) framework, at
 
 \subsection{Motivation and Relation to Prior Work}
 
-In algebraic complexity theory and multipartite quantum information theory, a central problem inaugurated by Strassen~\cite{strassen1987,strassen1988,strassen1991} is to classify asymptotic tensor transformations via monotone invariants that behave additively (or multiplicatively in exponential form) under tensor products and direct sums. Building on the theory of multipartite SLOCC normal forms~\cite{verstraete2002,verstraete2003} and entanglement polytopes~\cite{walter2013}, Christandl, Vrana, and Zuiddam~\cite{cvz2019,cvz2023} constructed the first nontrivial universal points in Strassen's asymptotic spectrum of tensors --- the \emph{quantum functionals} --- by maximizing weighted combinations of single-body von Neumann entropies over local invertible transformations ($\mathrm{SLOCC}$) and regularizing over tensor powers, drawing on quantum marginal theory and postselection techniques~\cite{ckr2009}. Because single-body cuts $\{0\}, \{1\}, \dots, \{N-1\}$ are pairwise non-crossing (a \emph{laminar} cut family), their associated quantum functionals exhibit remarkable convexity and additivity properties.
+In algebraic complexity theory and multipartite quantum information theory, a central problem inaugurated by Strassen~\cite{strassen1987,strassen1988,strassen1991} is to classify asymptotic tensor transformations via monotone invariants --- points in Strassen's \emph{asymptotic spectrum} --- that are normalized ($\zeta(0)=0$, $\zeta(D_q)=q$), monotone under restriction, multiplicative under tensor products, and additive under direct sums. Building on multipartite SLOCC normal forms and critical states~\cite{verstraete2002,verstraete2003,gourwallach2010,gourwallach2013}, asymptotic $W$/$\GHZ$ conversion rates~\cite{vranachristandl2015}, and entanglement polytopes~\cite{walter2013}, Christandl, Vrana, and Zuiddam~\cite{cvz2019,cvz2023} constructed the first nontrivial universal points in Strassen's asymptotic spectrum --- the \emph{quantum functionals} --- by maximizing weighted combinations of single-body von Neumann entropies over local invertible transformations ($\mathrm{SLOCC}$) and regularizing over tensor powers, drawing on quantum marginal theory and postselection techniques~\cite{ckr2009}. Recent 2026 breakthroughs have extended this theory to higher-order laminar and non-laminar quantum functionals~\cite{botero2026} and proved path-connectedness of Strassen's asymptotic spectrum via non-crossing laminar upper quantum functionals~\cite{vranazuiddam2026}, while showing that known explicit ordered families induce only tree metrics on wires~\cite{hexagon2026}.
 
-In parallel, holographic duality and quantum gravity have revealed a deep link between multipartite entanglement and integral geometry. The Ryu--Takayanagi (RT) formula~\cite{ryutakayanagi2006} relates boundary entanglement entropies to minimal bulk surface areas (governing the holographic entropy cone~\cite{bao2015}); Czech, Lamprou, McCandlish, and Sully~\cite{czech2015} showed that bulk curve lengths in kinematic space are recovered by Crofton integrals over boundary-anchored geodesics; Pastawski, Yoshida, Harlow, and Preskill~\cite{happy2015} constructed discrete holographic tensor-network codes built from perfect (absolutely maximally entangled, AME) tensors~\cite{helwig2012} whose cut entropies saturate minimal bulk cuts; and Hayden, Nezami, Qi, Thomas, Walter, and Yang~\cite{hayden2016} established the general finite tensor-network min-cut upper bound and random-tensor-network RT duality.
+In parallel, holographic duality and quantum gravity have revealed a deep link between multipartite entanglement and integral geometry. The Ryu--Takayanagi (RT) formula~\cite{ryutakayanagi2006} relates boundary entanglement entropies to minimal bulk surface areas (governing the holographic entropy cone~\cite{bao2015}); Czech, Lamprou, McCandlish, and Sully~\cite{czech2015} showed that bulk curve lengths in kinematic space are recovered by Crofton integrals over boundary-anchored geodesics; Pastawski, Yoshida, Harlow, and Preskill~\cite{happy2015} constructed discrete holographic tensor-network codes built from perfect (absolutely maximally entangled, AME) tensors~\cite{helwig2012} (note that no 4-qubit $\mathrm{AME}(4,2)$ state exists~\cite{higuchisudbery2000}, so qutrit $\AME$ is minimal); and Hayden, Nezami, Qi, Thomas, Walter, and Yang~\cite{hayden2016} established the general finite tensor-network min-cut upper bound and random-tensor-network RT duality.
 
-A natural question sits at the intersection of these two traditions, also motivated by OpenAI's November 2026 preprint introducing Euclidean tensor prices and convex-hull mean-width functionals in Strassen's asymptotic spectrum~\cite{openai2026}: \emph{what happens when one replaces laminar 1-body weights by non-laminar, crossing-cut Crofton weights induced by a finite Euclidean point configuration?} This paper --- and its accompanying standalone Lean 4 + Mathlib formalization --- develops the \textbf{Quantum Tensor Entropy (QTE)} program on finite Euclidean geometries, focusing first on the 4-corner unit square $\square = \{(0,0), (1,0), (1,1), (0,1)\} \subset \R^2$, which is the smallest Euclidean configuration whose Crofton measure assigns positive weight to crossing 2-body cuts ($\{0,1\}$ and $\{1,2\}$).
+A natural question sits at the intersection of these two traditions, also motivated by OpenAI's November 24, 2026 preprint introducing Euclidean tensor prices and convex-hull mean-width functionals in Strassen's asymptotic spectrum~\cite{openai2026}: \emph{what happens when one replaces laminar 1-body weights by non-laminar, crossing-cut Crofton weights induced by a finite Euclidean point configuration?} This paper --- and its accompanying standalone Lean 4 + Mathlib formalization --- develops the \textbf{Quantum Tensor Entropy (QTE)} program on finite Euclidean geometries, focusing first on the 4-corner unit square $\square = \{(0,0), (1,0), (1,1), (0,1)\} \subset \R^2$, which is the smallest Euclidean configuration whose Crofton measure assigns positive weight to crossing 2-body cuts ($\{0,1\}$ and $\{1,2\}$).
 
-Relative to the cited background literature~\cite{strassen1987,strassen1988,strassen1991,verstraete2002,verstraete2003,walter2013,cvz2019,cvz2023,ryutakayanagi2006,bao2015,czech2015,happy2015,hayden2016,openai2026}, we explicitly partition our 25 machine-checked theorems (Theorems~\ref{thm:1.1}--\ref{thm:4.3}) into \emph{classical/adapted baselines} (Group~II's Fekete/Strassen/CVZ structural framework, classical benchmark entries in Theorem~\ref{thm:1.8}, Theorem~\ref{thm:4.1}'s Crofton-weighted formalization of the finite tensor-network min-cut and AME saturation bound of~\cite{happy2015,hayden2016,czech2015}, and Theorem~\ref{thm:4.3}'s elementary SVD-whitening baseline) and \emph{program-specific crossing-cut contributions} (Theorems~\ref{thm:1.1}--\ref{thm:1.7} and~\ref{thm:3.1}--\ref{thm:3.6}, together with the general-$\R^d$ discretized Crofton lifting in Theorem~\ref{thm:4.2}):
+Relative to the cited background literature~\cite{strassen1987,strassen1988,strassen1991,higuchisudbery2000,verstraete2002,verstraete2003,gourwallach2010,gourwallach2013,walter2013,vranachristandl2015,cvz2019,cvz2023,ryutakayanagi2006,bao2015,czech2015,happy2015,hayden2016,botero2026,vranazuiddam2026,openai2026,hexagon2026}, we explicitly partition our 25 machine-checked theorems (Theorems~\ref{thm:1.1}--\ref{thm:4.3}) into \emph{classical/adapted baselines} (Group~II's Fekete/Strassen/CVZ structural framework, classical benchmark entries in Theorem~\ref{thm:1.8}, Theorem~\ref{thm:4.1}'s Crofton-weighted formalization of the finite tensor-network min-cut and AME saturation bound of~\cite{happy2015,hayden2016,czech2015}, standard diagonal and unit-square mean-width evaluations in Theorem~\ref{thm:4.2}(5)--(6), and Theorem~\ref{thm:4.3}'s elementary SVD-whitening baseline) and \emph{program-specific crossing-cut contributions} (Theorems~\ref{thm:1.1}--\ref{thm:1.7} and~\ref{thm:3.1}--\ref{thm:3.6}, together with the general-$\R^d$ discretized Crofton lifting in Theorem~\ref{thm:4.2}(1)--(4)):
 \begin{enumerate}
-  \item \textbf{Crossing-cut single-copy superadditivity, phase sensitivity, catalysis, and QIT benchmarks (Section~\ref{sec:intro}, Theorems~\ref{thm:1.1}--\ref{thm:1.8}):} We prove that crossing cuts break single-copy tensor-product additivity on $\square$ via the crossing-Bell superposition $\Bmix$, establish strict phase sensitivity ($\Bmix$ vs.\ $\BmixI$), demonstrate zero-gap cross-tensor catalysis ($W_4 \otimes \Bmix$), determine the exact regularized capacity of the non-rank-tight 4-qubit $W$ state $W_4$, and certify a strict entanglement hierarchy spanning $W_4$, $\GHZ_4$, $\Bmix$, $\Cluster$, and $\AME$.
+  \item \textbf{Crossing-cut single-copy superadditivity, phase sensitivity, catalysis, and QIT benchmarks (Section~\ref{sec:intro}, Theorems~\ref{thm:1.1}--\ref{thm:1.8}):} We prove that crossing cuts break single-copy tensor-product additivity on $\square$ via the crossing-Bell superposition $\Bmix$, establish strict phase sensitivity ($\Bmix$ vs.\ $\BmixI$), demonstrate zero-gap single-copy cross-tensor catalysis ($W_4 \otimes \Bmix$), determine the exact regularized capacity of the non-rank-tight 4-qubit $W$ state $W_4$, and certify a strict regularized partial-order hierarchy spanning $W_4$, $\GHZ_4$, $\Bmix$, $\Cluster$, and $\AME$.
   \item \textbf{Regularized functional axioms and cut-rank-tight additivity (Section~\ref{sec:axioms}, Theorems~\ref{thm:2.1}--\ref{thm:2.8}):} We formalize Fekete convergence of $\PhiSqInf$, exact diagonal evaluation, SLOCC monotonicity, power homogeneity, superadditivity, exact additivity on cut-rank-tight tensors and diagonal right factors, and log-sum-exp super-additivity under direct sums.
   \item \textbf{Beyond-rank-tight additivity and crossing-cut direct sums (Section~\ref{sec:beyond}, Theorems~\ref{thm:3.1}--\ref{thm:3.6}):} We prove exact regularized additivity for $W_4 \otimes U$ whenever $U$ is 1-body full-dimension-tight and 2-body cut-rank-tight (strictly beyond the rank-tight locus), exact direct-sum additivity of $\ZetaSqInf$ on crossing diagonal qudit Bell pairs $D_{02}^{(q)} \oplus D_{13}^{(q)}$ for all $q \ge 1$, and a non-trivial sub-naive regularized upper bound on the crossing adjacent-edge direct sum $E_{01} \oplus E_{12}$ strictly beating the naive cut-rank bound.
   \item \textbf{Finite holographic RT bounds, general $\R^d$ geometries, and laminar zero-gap benchmarks (Section~\ref{sec:holography}, Theorems~\ref{thm:4.1}--\ref{thm:4.3}):} We formalize the Crofton-vs-RT min-cut upper bound on arbitrary finite 4-boundary tensor networks (saturated by $\AME$ and strictly separating bulk bottlenecks on an H-bridge network), extend regularized Crofton capacity to arbitrary finite point clouds in $\R^d$ with finite nonnegative direction measures, and provide explicit SVD-whitening zero-gap and single-copy additivity benchmarks on single cuts and bipartite products on a 5-cut laminar tree.
@@ -171,11 +171,11 @@ For any locally invertible filter $A = (A_0, A_1, A_2, A_3) \in \GL_2(\C)^4$, vo
   &= 8\langle u_1, u_2 \rangle + 8\langle u_2, u_3 \rangle + 4\langle u_1, u_3 \rangle + 12 \\
   &= 2\|u_1 + 2u_2 + u_3\|^2 + 2(1 - \|u_1\|^2) + 8(1 - \|u_2\|^2) + 2(1 - \|u_3\|^2) > 0.
 \end{align*}
-Bounding each qubit and 2-qubit cut entropy from above by its tangent-linearized quadratic purity bound $S(\rho) \le c_0 - c_1 \Tr(\rho^2)$ reduces $\PhiSq^{\mathrm{raw}}(A \cdot \Bmix) \le 221/100$ to nonnegativity of a weighted polynomial combination
+Bounding each qubit cut entropy by its exact tangent purity bound $S(\rho) \le c_0^{(2)} - c_1^{(2)}\Tr(\rho^2)$ ($c_1^{(2)} = 1/\ln 2$) and each 2-qubit cut entropy by the global piecewise-1D purity envelope $S(\rho) \le 2.634 - \frac{12}{5}\Tr(\rho^2)$ (explicitly derived in Appendix~\ref{app:certificates}) reduces $\PhiSq^{\mathrm{raw}}(A \cdot \Bmix) \le 221/100$ to nonnegativity of the weighted polynomial combination
 \[
   4225\,N_1(u_1, u_2, u_3) + 9940\,N_2(u_1, u_2, u_3) - 19950\,D(u_1, u_2, u_3)^2 \ge 0
 \]
-over the product of open unit balls $\|u_j\|^2 < 1$, where $N_1, N_2$ are the numerator polynomials of the single-site and adjacent-pair purities. Expressing this inequality in terms of the symmetric Gram invariants of $(u_1, u_2, u_3)$ and applying the positive-semidefiniteness of the $3 \times 3$ Gram matrix completes the certification (mechanically verified in \texttt{Solution/Part2.lean}).
+over the product of open unit balls $\|u_j\|^2 < 1$, where $N_1, N_2$ are the numerator polynomials of the single-site and adjacent-pair purities (Appendix~\ref{app:certificates}). Expressing this inequality in terms of the symmetric Gram invariants of $(u_1, u_2, u_3)$ and applying the positive-semidefiniteness of the $3 \times 3$ Gram matrix completes the certification (machine-checked in \texttt{Solution/Part2.lean}).
 \end{proof}
 
 \begin{theorem}[Two-Copy Lower Bound for $\Bmix \otimes \Bmix$]
@@ -187,7 +187,7 @@ The two-copy unit-square Crofton supremum of $\Bmix \otimes \Bmix$ satisfies
 \end{theorem}
 
 \begin{proof}[Proof outline]
-We construct an explicit invertible local filter $A \in \GL_4(\C)^4$ respecting cyclic rotation symmetry of the unit square, producing a filtered 2-copy state $T' = A \cdot (\Bmix \otimes \Bmix)$. By cyclic symmetry, all four single-site entropies coincide and both adjacent-pair entropies coincide. Exact spectral lower bounds on the reduced density matrices of $T'$ yield
+We apply the explicit diagonal invertible filter $A_0 = A_2 = \mathrm{diag}(2, 1, 1, 2)$, $A_1 = A_3 = \mathrm{diag}(1, 2, 2, 1) \in \GL_4(\C)^4$ (Appendix~\ref{app:certificates}) respecting alternating cyclic symmetry of the unit square, producing a filtered 2-copy state $T' = A \cdot (\Bmix \otimes \Bmix)$. By cyclic symmetry, all four single-site entropies coincide and both adjacent-pair entropies coincide. Exact spectral lower bounds on the reduced density matrices of $T'$ yield
 \[
   S(\{s\}; T') \ge \frac{192194}{100000} \quad (s \in \mathrm{Fin}\,4), \qquad
   S(\{0,1\}; T') = S(\{1,2\}; T') \ge \frac{264376}{100000}.
@@ -229,14 +229,14 @@ At the identity filter $A = \id \in \GL_2(\C)^4$, the two terms $|\Phi^+\rangle_
 
 \begin{theorem}[Zero-Gap Cross-Tensor Catalysis $W_4 \otimes \Bmix$]
 \label{thm:1.5}
-Although $W_4$ has zero self-regularization gap (Theorem~\ref{thm:1.6}), it strictly catalyzes $\Bmix$ at single copy:
+Although $W_4$ has zero self-regularization gap ($\PhiSqInf(W_4) - \PhiSq(W_4) = 0$, Theorem~\ref{thm:1.6}), it strictly catalyzes $\Bmix$ at single copy (single-copy cross-tensor superadditivity):
 \[
   \PhiSq(W_4) + \PhiSq(\Bmix) < \PhiSq(W_4 \otimes \Bmix).
 \]
 \end{theorem}
 
 \begin{proof}[Proof outline]
-By Theorem~\ref{thm:1.8} and Theorem~\ref{thm:1.1}, $\PhiSq(W_4) = 4w_1(2 - \frac{3}{4}\log_2 3) + 2w_2 < 1.7789$ and $\PhiSq(\Bmix) \le 2.21$, so $\PhiSq(W_4) + \PhiSq(\Bmix) < 3.9889 < 399/100$. On the other hand, applying an explicit invertible local filter in $\GL_4(\C)^4$ to $W_4 \otimes \Bmix$ yields a state whose single-site and adjacent-pair cut entropies satisfy $\PhiSq^{\mathrm{raw}}(A \cdot (W_4 \otimes \Bmix)) > 399/100$ (numerically attaining $\approx 3.998390$; machine-checked in Lean~4 in \texttt{Solution/Part3.lean}).
+By Theorem~\ref{thm:1.8} and Theorem~\ref{thm:1.1}, $\PhiSq(W_4) = 4w_1(2 - \frac{3}{4}\log_2 3) + 2w_2 < 1.7789$ and $\PhiSq(\Bmix) \le 2.21$, so $\PhiSq(W_4) + \PhiSq(\Bmix) < 3.9889 < 399/100$. On the other hand, applying the explicit diagonal invertible filter $A_s = \mathrm{diag}(2, 3, 3, 1) \in \GL_4(\C)^4$ ($s \in \mathrm{Fin}\,4$, Appendix~\ref{app:certificates}) to $W_4 \otimes \Bmix$ yields a state whose single-site and adjacent-pair cut entropies satisfy $\PhiSq^{\mathrm{raw}}(A \cdot (W_4 \otimes \Bmix)) > 399/100$ (numerically attaining $\approx 3.998390$; machine-checked in Lean~4 in \texttt{Solution/Part3.lean}).
 \end{proof}
 
 \begin{theorem}[Exact Regularized Value of $W_4$]
@@ -250,7 +250,7 @@ The regularized unit-square Crofton entanglement of the non-rank-tight 4-qubit $
 \begin{proof}
 \emph{Lower bound:} At the identity filter $A = \id$, $\|W_4\|_2^2 = 4$, each single-site reduced density matrix is $\mathrm{diag}(3/4, 1/4)$ with entropy $h_2(1/4) = -\frac{3}{4}\log_2\frac{3}{4} - \frac{1}{4}\log_2\frac{1}{4} = 2 - \frac{3}{4}\log_2 3$, and each adjacent-pair reduced density matrix has eigenvalues $(1/2, 1/2, 0, 0)$ with entropy $1$. Thus $\PhiSqInf(W_4) \ge \PhiSq(W_4) \ge 4w_1 h_2(1/4) + 2w_2$.
 
-\emph{Upper bound:} Fix $k \ge 1$ and any $A \in \GL_{2^k}(\C)^4$, and let $Y = A \cdot W_4^{\otimes k}$. First, every adjacent-pair flattening of $W_4$ has rank $2$ (writing $W_4 = (|10\rangle + |01\rangle)_{01}|00\rangle_{23} + |00\rangle_{01}(|10\rangle + |01\rangle)_{23}$), so $\rank_{\{0,1\}}(Y) \le \rank_{\{0,1\}}(W_4^{\otimes k}) \le 2^k$ and likewise $\rank_{\{1,2\}}(Y) \le 2^k$. Hence $S(\{0,1\}; Y) \le k$ and $S(\{1,2\}; Y) \le k$. Second, for the single-site entropies, perform a local QR (upper-triangular) factorization on each site $s \in \mathrm{Fin}\,4$ ordered by non-decreasing Hamming weight so that local unitaries preserve all cut entropies and the remaining upper-triangular local filters preserve the downward-closed support $\{(\mathbf{i}^{(1)}, \dots, \mathbf{i}^{(k)}) : \sum_{s=0}^3 \mathrm{wt}(i_s) \le k\}$ of $W_4^{\otimes k}$. Since diagonal dephasing increases von Neumann entropy, $S(\{s\}; Y) \le H(p^{(s)})$ where $p^{(s)}$ is the diagonal probability distribution of $\rho_{\{s\}}(Y)$. Every index in the support has total Hamming weight across the 4 corners at most $k$; therefore the average single-site Hamming weights $q_s := \frac{1}{k}\mathbb{E}_{p^{(s)}}[\mathrm{wt}] \in [0, 1]$ satisfy $\sum_{s=0}^3 q_s \le 1$. By the binary-entropy bound on bit-strings of mean weight $q_s$ and concavity of $h_2$,
+\emph{Upper bound:} Fix $k \ge 1$ and any $A \in \GL_{2^k}(\C)^4$, and let $Y = A \cdot W_4^{\otimes k}$. First, every adjacent-pair flattening of $W_4$ has rank $2$ (writing $W_4 = (|10\rangle + |01\rangle)_{01}|00\rangle_{23} + |00\rangle_{01}(|10\rangle + |01\rangle)_{23}$), so $\rank_{\{0,1\}}(Y) \le \rank_{\{0,1\}}(W_4^{\otimes k}) \le 2^k$ and likewise $\rank_{\{1,2\}}(Y) \le 2^k$. Hence $S(\{0,1\}; Y) \le k$ and $S(\{1,2\}; Y) \le k$. Second, for the single-site entropies (matching the asymptotic 1-body $W_4$ bound of Vrana and Christandl~\cite{vranachristandl2015}), write each local filter via QR factorization $A_s = Q_s R_s$ ordered by non-decreasing Hamming weight ($Q_s$ unitary, $R_s$ upper-triangular), and set $Y' := R \cdot W_4^{\otimes k}$. Local unitaries preserve all cut entropies ($S(\{s\}; Y) = S(\{s\}; Y')$), and upper-triangular $R_s$ preserve the downward-closed support $\{(\mathbf{i}^{(1)}, \dots, \mathbf{i}^{(k)}) : \sum_{s=0}^3 \mathrm{wt}(i_s) \le k\}$ of $W_4^{\otimes k}$. Since diagonal dephasing increases von Neumann entropy, $S(\{s\}; Y) = S(\{s\}; Y') \le H(p^{(s)})$ where $p^{(s)}$ is the diagonal probability distribution of $\rho_{\{s\}}(Y')$. Every index in the support has total Hamming weight across the 4 corners at most $k$; therefore the average single-site Hamming weights $q_s := \frac{1}{k}\mathbb{E}_{p^{(s)}}[\mathrm{wt}] \in [0, 1]$ satisfy $\sum_{s=0}^3 q_s \le 1$. By the binary-entropy bound on bit-strings of mean weight $q_s$ and concavity of $h_2$,
 \[
   \sum_{s=0}^{3} S(\{s\}; Y) \le k \sum_{s=0}^{3} h_2(q_s) \le 4k\,h_2\!\left(\frac{1}{4}\sum_{s=0}^{3} q_s\right) \le 4k\,h_2\!\left(\frac{1}{4}\right),
 \]
@@ -474,16 +474,17 @@ Let $U \in \mathrm{Tensor}(4, d_U)$ be a nonzero 4-partite tensor with $\mathrm{
 \end{theorem}
 
 \begin{proof}
-Fix $k \ge 1$ and any locally invertible filter $A$ on $(W_4 \otimes U)^{\otimes k} \cong W_4^{\otimes k} \otimes U^{\otimes k}$, and let $Y = A \cdot (W_4 \otimes U)^{\otimes k}$. On each adjacent-pair cut $L \in \{\{0,1\}, \{1,2\}\}$, $\rank_L(W_4 \otimes U) \le 2 r_L$, so $S(L; Y) \le k(1 + \log_2 r_L)$. For the four single-site cuts, apply local QR/Gram-Schmidt upper-triangularization on each site $s \in \mathrm{Fin}\,4$ ordered by the Hamming weight of the $W_4^{\otimes k}$-register. Because $A$ is upper-triangular with respect to the $W_4^{\otimes k}$-weight, the diagonal probability distribution $p^{(s)}$ of $\rho_{\{s\}}(Y)$ is supported on pairs $(w, u)$ where $w \in \{0,1\}^k$ has weight $j \in \{0,\dots,k\}$ and $u \in \mathrm{Fin}(d_U(s)^k)$. For each weight bucket $j$, the number of states is $\binom{k}{j} d_U(s)^k$, and the total weight across the four corners is at most $k$. Bounding the bucketed Shannon entropy via concavity of $h_2$ and sublinear $O(\log(k+1))$ bucket overhead gives
+Fix $k \ge 1$ and any locally invertible filter $A$ on $(W_4 \otimes U)^{\otimes k} \cong W_4^{\otimes k} \otimes U^{\otimes k}$, and let $Y = A \cdot (W_4 \otimes U)^{\otimes k}$. On each adjacent-pair cut $L \in \{\{0,1\}, \{1,2\}\}$, $\rank_L(W_4 \otimes U) \le 2 r_L$, so $S(L; Y) \le k(1 + \log_2 r_L)$. For the four single-site cuts, factor each local filter $A_s = Q_s R_s$ ordered by the Hamming weight of the $W_4^{\otimes k}$-register and set $Y' := R \cdot (W_4 \otimes U)^{\otimes k}$. Since local unitaries preserve cut entropies ($S(\{s\}; Y) = S(\{s\}; Y')$) and $R$ is upper-triangular with respect to the $W_4^{\otimes k}$-weight, the diagonal probability distribution $p^{(s)}$ of $\rho_{\{s\}}(Y')$ is supported on pairs $(w, u)$ where $w \in \{0,1\}^k$ has weight $j \in \{0,\dots,k\}$ and $u \in \mathrm{Fin}(d_U(s)^k)$. For each weight bucket $j$, the number of states is $\binom{k}{j} d_U(s)^k$, and the total weight across the four corners is at most $k$. Bounding the bucketed Shannon entropy via concavity of $h_2$ and sublinear $O(\log(k+1))$ bucket overhead gives
 \[
   \sum_{s=0}^{3} S(\{s\}; Y) \le 4k\,h_2\!\left(\tfrac{1}{4}\right) + k \sum_{s=0}^{3} \log_2 d_U(s) + O(\log(k+1)).
 \]
 Weighting by $w_1, w_2$, dividing by $k$, and letting $k \to \infty$ yields the claimed upper bound.
 \end{proof}
 
-\begin{theorem}[Additivity of $W_4 \otimes U$ for 1-Body Full-Dimension-Tight $U$]
+\begin{theorem}[Additivity of $W_4 \otimes U$ (1-Body Dim- \& 2-Body Rank-Tight)]
 \label{thm:3.2}
-Let $U \in \mathrm{Tensor}(4, d_U)$ be a nonzero tensor with $\mathrm{HasCutRank}(U, \{0,1\}, r_{01})$ and $\mathrm{HasCutRank}(U, \{1,2\}, r_{12})$ ($r_{01}, r_{12} \ge 1$) that is 1-body full-dimension-tight and 2-body cut-rank-tight:
+\leavevmode\\
+Let $U \in \mathrm{Tensor}(4, d_U)$ be a nonzero 4-partite tensor satisfying $\mathrm{HasCutRank}(U, \{0,1\}, r_{01})$ and $\mathrm{HasCutRank}(U, \{1,2\}, r_{12})$ ($r_{01}, r_{12} \ge 1$), such that $U$ is 1-body full-dimension-tight and 2-body cut-rank-tight:
 \[
   w_1 \sum_{s=0}^{3} \log_2 d_U(s) + w_2 \big(\log_2 r_{01} + \log_2 r_{12}\big) \le \PhiSqInf(U).
 \]
@@ -526,11 +527,11 @@ For $D_{02}^{(q)}$, sites $0$ and $2$ carry a maximally entangled qudit pair whi
 \]
 By rotation symmetry, $\PhiSqInf(D_{13}^{(q)}) = \sqrt{2}\log_2 q$. Consequently $\ZetaSqInf(D_{02}^{(q)}) = \ZetaSqInf(D_{13}^{(q)}) = q^{\sqrt{2}/2}$, and Theorem~\ref{thm:2.8} yields $\PhiSqInf(D_{02}^{(q)} \oplus D_{13}^{(q)}) \ge 2\log_2(2 q^{\sqrt{2}/2}) = 2 + \sqrt{2}\log_2 q$.
 
-For the matching upper bound, consider $(D_{02}^{(q)} \oplus D_{13}^{(q)})^{\otimes k}$ for any $k \ge 1$. Under any locally invertible filter, after local upper-triangularization respecting the branch indicator $b \in \{0,1\}^k$ (where $b_j = 0$ selects $D_{02}^{(q)}$ and $b_j = 1$ selects $D_{13}^{(q)}$ in copy $j$), the $0$-site and $2$-site degrees of freedom are active only on coordinates with $b_j = 0$, while $1$-site and $3$-site degrees of freedom are active only on coordinates with $b_j = 1$. Let $\alpha \in [0, 1]$ be the mean fraction of $0$-branches. Bucketed Shannon bounds yield $S(\{0\}) + S(\{2\}) \le 2k(h_2(\alpha) + \alpha \log_2 q) + O(\log k)$ and $S(\{1\}) + S(\{3\}) \le 2k(h_2(\alpha) + (1-\alpha)\log_2 q) + O(\log k)$, while every adjacent-pair cut $\{0,1\}$ or $\{1,2\}$ crosses every active pair regardless of branch, giving $S(\{0,1\}), S(\{1,2\}) \le k(1 + \log_2 q)$. Weighting by $w_1, w_2$ cancels $\alpha$ identically:
+For the matching upper bound, consider $(D_{02}^{(q)} \oplus D_{13}^{(q)})^{\otimes k}$ for any $k \ge 1$. Under any locally invertible filter $A$, apply QR factorization $A_s = Q_s R_s$ with \emph{opposite} branch orderings on $\{0, 2\}$ (ordering branch $b_j = 1$ before $b_j = 0$, so upper-triangular $R_0, R_2$ cannot increase the number of active $0$-branches) versus $\{1, 3\}$ (ordering $b_j = 0$ before $b_j = 1$, so $R_1, R_3$ cannot increase the number of active $1$-branches), and set $Y' := R \cdot (D_{02}^{(q)} \oplus D_{13}^{(q)})^{\otimes k}$. On each diagonal support index of $Y'$, the decoupled site mean fractions satisfy $\alpha_0 + \beta_1 \le 1$ and $\alpha_2 + \beta_3 \le 1$ (since every coordinate belongs to at most one active branch). Bucketed Shannon bounds yield $S(\{0\}) \le k(h_2(\alpha_0) + \alpha_0 \log_2 q) + O(\log k)$, $S(\{2\}) \le k(h_2(\alpha_2) + \alpha_2 \log_2 q) + O(\log k)$, $S(\{1\}) \le k(h_2(\beta_1) + \beta_1 \log_2 q) + O(\log k)$, and $S(\{3\}) \le k(h_2(\beta_3) + \beta_3 \log_2 q) + O(\log k)$, while every adjacent-pair cut $\{0,1\}$ or $\{1,2\}$ crosses every active pair regardless of branch, giving $S(\{0,1\}), S(\{1,2\}) \le k(1 + \log_2 q)$. Using $h_2(\cdot) \le 1$ and $\alpha_0 + \beta_1 + \alpha_2 + \beta_3 \le 2$:
 \begin{align*}
   \frac{1}{k}\,\PhiSq\big((D_{02}^{(q)} \oplus D_{13}^{(q)})^{\otimes k}\big)
-  &\le 4w_1 h_2(\alpha) + 2w_2 + (2w_1 + 2w_2)\log_2 q + o(1) \\
-  &\le 4w_1 + 2w_2 + \sqrt{2}\log_2 q + o(1) = 2 + \sqrt{2}\log_2 q + o(1).
+  &\le 4w_1 + 2w_2 + (2w_1 + 2w_2)\log_2 q + o(1) \\
+  &= 2 + \sqrt{2}\log_2 q + o(1).
 \end{align*}
 Letting $k \to \infty$ establishes equality and $\ZetaSqInf(D_{02}^{(q)} \oplus D_{13}^{(q)}) = 2 q^{\sqrt{2}/2} = \ZetaSqInf(D_{02}^{(q)}) + \ZetaSqInf(D_{13}^{(q)})$.
 \end{proof}
@@ -545,7 +546,7 @@ leaving a $0.020615$-bit gap above the numerical optimum $3.000000$ in Table~\re
 \end{theorem}
 
 \begin{proof}[Proof outline]
-Note that $E_{01} \oplus E_{12}$ has local dimensions $(3, 4, 3, 2)$ and adjacent-pair cut ranks $\rank_{\{0,1\}} = \rank_{\{1,2\}} = 3$. On $(E_{01} \oplus E_{12})^{\otimes n}$, site~$1$ has dimension $4^n$ ($S(\{1\}) \le 2n$) and site~$3$ has dimension $2^n$ ($S(\{3\}) \le n$). On sites~$0$ and~$2$, however, the active qubit degrees of freedom are mutually exclusive across the two direct-sum branches ($E_{01}$ activates site~$0$ and trivializes site~$2$, while $E_{12}$ activates site~$2$ and trivializes site~$0$). Applying local QR triangularization and bucket-cardinality Shannon bounds couples $S(\{0\})$ with $S(\{0,1\})$ and $S(\{2\})$ with $S(\{1,2\})$ via the branch-weight distribution, with a sublinear $4w_1 \log_2(n+1)$ bucket-overhead term. Optimizing the resulting linear combination of cut entropies and dividing by $n \to \infty$ yields the stated bound (mechanically verified in \texttt{Solution/Part4.lean}).
+Note that $E_{01} \oplus E_{12}$ has local dimensions $(3, 4, 3, 2)$ and adjacent-pair cut ranks $\rank_{\{0,1\}} = \rank_{\{1,2\}} = 3$. On $(E_{01} \oplus E_{12})^{\otimes n}$, site~$1$ has dimension $4^n$ ($S(\{1\}) \le 2n$) and site~$3$ has dimension $2^n$ ($S(\{3\}) \le n$). On sites~$0$ and~$2$, however, the active qubit degrees of freedom are mutually exclusive across the two direct-sum branches ($E_{01}$ activates site~$0$ and trivializes site~$2$, while $E_{12}$ activates site~$2$ and trivializes site~$0$). Applying local QR triangularization and bucket-cardinality Shannon bounds yields the coupled inequalities $S(\{0\}) + S(\{0,1\}) \le 3n + 2\log_2(n+1)$ and $S(\{2\}) + S(\{1,2\}) \le 3n + 2\log_2(n+1)$ alongside $S(\{0,1\}), S(\{1,2\}) \le n\log_2 3$. Combining linearly with $w_2 - w_1 = \frac{3\sqrt{2}}{2} - 2 > 0$ (explicitly derived in Appendix~\ref{app:certificates}) and dividing by $n \to \infty$ yields the stated bound (machine-checked in \texttt{Solution/Part4.lean}).
 \end{proof}
 
 \begin{theorem}[Strict Separation Below Naive Cut-Rank Bound on $E_{01} \oplus E_{12}$]
@@ -641,7 +642,7 @@ For any $N, d \in \N$, finite placement $x : \mathrm{Fin}\,N \to \R^d$, finite d
     \Phi_{x, \mathrm{dirs}, \mu}^\infty(T \otimes U) = \Phi_{x, \mathrm{dirs}, \mu}^\infty(T) + \Phi_{x, \mathrm{dirs}, \mu}^\infty(U).
   \]
   \item For every integer $q \ge 1$, the single-copy and regularized capacities $\Phi_{x, \mathrm{dirs}, \mu}(\mathrm{diagonal}(N, q))$ and $\Phi_{x, \mathrm{dirs}, \mu}^\infty(\mathrm{diagonal}(N, q))$ both equal $\big(\sum_L w_{x, \mathrm{dirs}, \mu}(L)\big)\log_2 q$.
-  \item The 4-direction unit-square discretization given by \texttt{unitSquarePts}, \texttt{unitSquareDirs}, and \texttt{unitSquareMu} recovers exact total mean width $\sum_{L \subseteq \mathrm{Fin}\,4} w_{\square}(L) = 2$.
+  \item The 4-direction unit-square discretization given by \texttt{unitSquarePts}, \texttt{unitSquareDirs}, and \texttt{unitSquareMu} recovers exact segment-normalized total mean width (half-perimeter, matching~\cite{openai2026} vs.\ Euclidean mean width $4/\pi$) $\sum_{L \subseteq \mathrm{Fin}\,4} w_{\square}(L) = 2$.
 \end{enumerate}
 \end{theorem}
 
@@ -684,7 +685,7 @@ Finally, we record an explicit SVD-whitening zero-gap and single-copy additivity
 
 \begin{remark}[Explicit Scope of Theorem~\ref{thm:4.3}]
 \label{rem:laminar-scope}
-Theorem~\ref{thm:4.3} is an elementary SVD-whitening baseline establishing zero regularization gap and single-copy additivity for \emph{arbitrary} nonzero 4-partite tensors on any single cut ($c \ge 0$), and for \emph{bipartite product tensors} $M_{01} \otimes M_{23}$ on any nonnegative weight function $w$ supported on the 5-cut laminar tree $\mathcal{T}_{\mathrm{lam}}$. Note that $M_{01} \otimes M_{23}$ also saturates the crossing-cut unit-square bound $B_\square(M_{01} \otimes M_{23}) = (2w_1 + w_2)\log_2(\rank(M_{01})\rank(M_{23}))$ at single copy via the same local whitening filters, so Part~(2) does not separate laminar from crossing cut families; general 1-body laminar zero-gap for arbitrary tensors is established by Christandl, Vrana, and Zuiddam~\cite{cvz2023}.
+Theorem~\ref{thm:4.3} is an elementary SVD-whitening baseline establishing zero regularization gap and single-copy additivity for \emph{arbitrary} nonzero 4-partite tensors on any single cut ($c \ge 0$), and for \emph{bipartite product tensors} $M_{01} \otimes M_{23}$ on any nonnegative weight function $w$ supported on the 5-cut laminar tree $\mathcal{T}_{\mathrm{lam}}$. Note that $M_{01} \otimes M_{23}$ also saturates the crossing-cut unit-square bound $B_\square(M_{01} \otimes M_{23}) = (2w_1 + w_2)\log_2(\rank(M_{01})\rank(M_{23}))$ at single copy via the same local whitening filters, so Part~(2) does not separate laminar from crossing cut families; general 1-body laminar zero-gap for arbitrary tensors is established by Christandl, Vrana, and Zuiddam~\cite{cvz2023}, and higher-order non-crossing laminar upper quantum functionals for all fixed orders $k \ge 3$ are established in~\cite{botero2026,vranazuiddam2026}.
 \end{remark}
 
 % =============================================================================
@@ -692,19 +693,22 @@ Theorem~\ref{thm:4.3} is an elementary SVD-whitening baseline establishing zero 
 \label{sec:numerical}
 % =============================================================================
 
-\subsection{Main Open Conjecture and 10-Digit Complex $\GL^4$ Numerical Evidence}
+\subsection{Main Open Conjecture and 10-Digit Complex \texorpdfstring{$\GL^4$}{GL4} Numerical Evidence}
 
-While single-copy crossing-cut additivity fails (Theorem~\ref{thm:1.3}), our regularized exactness theorems (Theorems~\ref{thm:2.6}, \ref{thm:2.7}, \ref{thm:3.2}, \ref{thm:3.3}, \ref{thm:3.4}) and extensive unrestricted complex $\GL^4$ optimization support the hypothesis that multi-copy regularization restores full Strassen spectral behavior even in the presence of crossing cuts.
+While single-copy crossing-cut additivity fails (Theorem~\ref{thm:1.3}), our regularized exactness theorems (Theorems~\ref{thm:2.6}, \ref{thm:2.7}, \ref{thm:3.2}, \ref{thm:3.3}, \ref{thm:3.4}) and extensive unrestricted complex $\GL^4$ optimization support the hypothesis that multi-copy regularization restores full Strassen spectral behavior even in the presence of crossing cuts. As proved in five lines in Appendix~\ref{app:certificates} (Proposition~\ref{prop:zero-pad}), $\PhiSqInf$ is invariant under zero-padding of local dimensions, which extends Theorem~\ref{thm:2.3} to arbitrary rectangular Strassen restrictions $A_s : \C^{d_T(s)} \to \C^{d_U(s)}$ and strengthens Theorem~\ref{thm:3.2} to all cut-rank-tight $U$.
 
 \begin{conjecture}[Universal Regularized Additivity and Direct-Sum Additivity]
 \label{conj:universal}
 With $\ZetaSqInf(0) := 0$ and $\ZetaSqInf(T) := 2^{\PhiSqInf(T)/2}$ for $T \ne 0$ (Definition~\ref{def:crofton-square}), for all nonzero 4-partite complex tensors $T, U$ the regularized unit-square Crofton capacity $\PhiSqInf$ and its spectral exponent $\ZetaSqInf$ satisfy:
 \[
   \PhiSqInf(T \otimes U) = \PhiSqInf(T) + \PhiSqInf(U), \qquad
-  \ZetaSqInf(T \oplus U) = \ZetaSqInf(T) + \ZetaSqInf(U),
+  \ZetaSqInf(T \oplus U) = \ZetaSqInf(T) + \ZetaSqInf(U).
 \]
-and $\PhiSqInf$ is invariant under zero-padding of local dimensions (extending square-matrix SLOCC monotonicity in Theorem~\ref{thm:2.3} to arbitrary rectangular Strassen restrictions $A_s : \C^{d_T(s)} \to \C^{d_U(s)}$). Equivalently, $\ZetaSqInf$ defines a genuine point in Strassen's asymptotic spectrum of 4-tensors extending beyond laminar 1-body functionals.
+Equivalently (combined with Proposition~\ref{prop:zero-pad}), $\ZetaSqInf$ defines a genuine point in Strassen's asymptotic spectrum of 4-tensors extending beyond laminar 1-body functionals.
 \end{conjecture}
+
+\paragraph{Relation to Recent 2026 Crossing-Cut Obstructions.}
+Recent work on higher-order quantum functionals~\cite{botero2026} and tree-metric obstructions~\cite{hexagon2026} shows that known explicit \emph{ordered} Schur--Weyl upper quantum functionals on crossing 4-party cuts fail subadditivity and multiplicativity even after tensor-power regularization, inducing only tree pseudometrics on wires. By contrast, $\PhiSqInf$ is an \emph{unordered} regularized von Neumann entropy supremum over $\GL^4$ filters. Whether $\PhiSqInf$ evades the ordered-functional obstruction (affirming Conjecture~\ref{conj:universal}) or exhibits a higher-copy subadditivity failure at $k \ge 3$ remains a sharp open question.
 
 Table~\ref{tab:crossing-cut-sweep} summarizes our crossing-cut theorems machine-checked in Lean~4 alongside a 10-digit unrestricted complex $\GL^4$ numerical sweep across nine hard non-rank-tight crossing-cut instances. Every direct-sum instance ($W_4 \oplus D_1$, $E_{01} \oplus E_{12}$, $H \oplus (-V)$) matches its spectral target to $\le 10^{-14}$ with zero 2-copy excess, and every tensor-product instance ($W_4 \otimes \Bmix$, $\Bmix \otimes \BmixI$, $\BmixI \otimes \Bmix^{(-i)}$, $\Bmix \otimes \Bmix^{(-)}$) remains at or below the sum of regularized capacities.
 
@@ -723,7 +727,7 @@ $W_4 \otimes \Bmix$ (catalysis) & $> 3.99 > \PhiSq(W_4)+\PhiSq(\Bmix)$ & $3.9983
 $D_{02} \oplus D_{13}$ ($q=2$) & $2 + \sqrt{2} = 3.4142135624$ & exact & $0$ & Lean 4 (Thm.~\ref{thm:3.3}) \\
 $D_{02}^{(q)} \oplus D_{13}^{(q)}$ ($\forall q \ge 1$) & $2 + \sqrt{2}\log_2 q$ ($q=3$: $4.241475$) & exact & $0$ & Lean 4 (Thm.~\ref{thm:3.4}) \\
 $E_{01} \oplus E_{12}$ (sub-naive) & $\le 3.020615 < 3.120155$ (naive) & $3.0000000000$ & $-0.020615$ & Lean 4 (Thms.~\ref{thm:3.5}--\ref{thm:3.6}) \\
-$W_4 \otimes U$ ($U$ 1-body dim-tight) & $\PhiSqInf(W_4) + \PhiSqInf(U)$ & exact & $0$ & Lean 4 (Thms.~\ref{thm:3.1}--\ref{thm:3.2}) \\
+$W_4 \otimes U$ ($U$ 1-body dim-tight, 2-body rank-tight) & $\PhiSqInf(W_4) + \PhiSqInf(U)$ & exact & $0$ & Lean 4 (Thms.~\ref{thm:3.1}--\ref{thm:3.2}) \\
 \midrule
 \multicolumn{5}{l}{\emph{Part B: 10-Digit Complex $\GL^4$ Numerical Sweep for Conjecture~\ref{conj:universal}}} \\
 $W_4 \oplus D_1$ (1-copy) & $2\log_2(\ZetaSqInf(W_4)+1) = 3.0244222657$ & $3.0244222657$ & $-7.11\times 10^{-15}$ & Matches spectral point \\
@@ -732,26 +736,35 @@ $E_{01} \oplus E_{12}$ (1-copy) & $3.0000000000$ & $3.0000000000$ & $-6.22\times
 $(E_{01} \oplus E_{12})^{\otimes 2}/2$ & $3.0000000000$ & $3.0000000000$ & $-2.18\times 10^{-14}$ & No 2-copy excess \\
 $H \oplus (-V)$ (1-copy) & $4.0000000000$ & $4.0000000000$ & $-3.11\times 10^{-15}$ & Matches spectral point \\
 $W_4 \otimes \Bmix$ (1-copy) & $\le \PhiSqInf(W_4)+\PhiSq(\Bmix^{\otimes 2})/2 = 4.004764$ & $3.9983896750$ & $-0.006374$ & Below reg.\ sum \\
-$\Bmix \otimes \BmixI$ & $\le \PhiSq(\Bmix^{\otimes 2})/2 + \PhiSq^{\mathrm{raw}}(\BmixI) = 4.680502$ & $4.6572398773$ & $-0.023262$ & Below num.\ sum \\
-$\BmixI \otimes \Bmix^{(-i)}$ & $2\PhiSq^{\mathrm{raw}}(\BmixI) = 4.9092732296$ & $4.9092732296$ & $+0.00$ & Num.\ additivity \\
-$\Bmix \otimes \Bmix^{(-)}$ & $\PhiSq(\Bmix)+2\sqrt{2} = 5.0003412858$ & $5.0003412858$ & $+0.00$ & Num.\ additivity \\
+$\Bmix \otimes \BmixI$ (1-copy) & $\le \PhiSq(\Bmix^{\otimes 2})/2 + \PhiSq^{\mathrm{raw}}(\BmixI) = 4.680502$ & $4.6572398773$ & $-0.023262$ & Below num.\ sum \\
+$\BmixI \otimes \Bmix^{(-i)}$ (1-copy) & $2\PhiSq^{\mathrm{raw}}(\BmixI) = 4.9092732296$ & $4.9092732296$ & $< 10^{-14}$ & 1-copy num.\ add. \\
+$\Bmix \otimes \Bmix^{(-)}$ (1-copy) & $\PhiSq(\Bmix)+2\sqrt{2} = 5.0003412858$ & $5.0003412858$ & $< 10^{-14}$ & 1-copy num.\ add. \\
 \bottomrule
 \end{tabular}%
 }
+\vspace{0.3em}
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+Notes: In Part~A Rows~1--2, $\Delta$ reports the numerical excess over the 1-copy numerical baselines $\PhiSq(\Bmix) \approx 2.171914$ and $\PhiSq(W_4)+\PhiSq(\Bmix) \approx 3.950813$ (relative to the Lean thresholds $2.21$ and $3.99$, the excesses are $+0.244637$ and $+0.008390$). In Part~B Rows~6--9, all evaluations are single-copy $\PhiSq$ optimizations; for $\Bmix^{(-)} = H - V$, the singlet factorization $H - V = (|01\rangle - |10\rangle)_{02} \otimes (|01\rangle - |10\rangle)_{13}$ immediately gives $\PhiSq(H - V) = \PhiSqInf(H - V) = 2\sqrt{2}$.
+\end{minipage}
 \end{table}
 
 \subsection{Quantum-Chip Topology Benchmarks}
 
-To illustrate the geometric behavior of Crofton entanglement capacity on physical processor layouts, we evaluate graph states $|G\rangle$ on 2D and 3D processor graphs $G = (V, E)$ with unit nearest-neighbor coupler spacing. For a placement $x : V \to \R^d$, we sum over unordered proper bipartitions $\{L, L^c\}$ with continuous Crofton weights normalized so that every unit-length edge has total Crofton weight $1$:
+To illustrate the geometric behavior of Crofton entanglement capacity on physical processor layouts, we evaluate canonical stabilizer graph states $|G\rangle := \prod_{(u,v)\in E} \mathrm{CZ}_{uv} |+\rangle^{\otimes N}$ on 2D and 3D processor graphs $G = (V, E)$ with unit nearest-neighbor coupler spacing. For a placement $x : V \to \R^d$, we sum over unordered proper bipartitions $\{L, L^c\}$ with continuous Crofton weights normalized so that every unit-length edge has total Crofton weight $1$:
 \begin{align*}
   w_{2\mathrm{D}}(L) &:= \frac{1}{4}\int_{S^1} \mathrm{sepWidth}_{1\mathrm{D}}(i \mapsto \langle u, x_i \rangle, L)\,d\theta(u), \\
   w_{3\mathrm{D}}(L) &:= \frac{1}{2\pi}\int_{S^2} \mathrm{sepWidth}_{1\mathrm{D}}(i \mapsto \langle u, x_i \rangle, L)\,d\Omega(u),
 \end{align*}
-matching Definition~\ref{def:crofton-square} on the 2D unit square ($w_1 = 1 - \frac{\sqrt{2}}{2}$, $w_2 = \sqrt{2} - 1$). For $N > 4$, we report the \emph{raw} (un-filtered) graph-state Crofton entanglement $\Phi_{\mathrm{QTE}}(G) := \sum_{\{L,L^c\}} w(L)\,S(L; |G\rangle)$ (computed exactly via the $\mathbb{F}_2$-rank of the cross-cut adjacency submatrix $A_{L, L^c}$), and compare it with the Crofton-weighted \emph{homologous Ryu--Takayanagi min-cut bound} $\Phi_{\mathrm{RT}}(G) := \sum_{\{L,L^c\}} w(L)\,\mathrm{Area}_{\min}(G; L)$, where attaching a unit-capacity boundary leg of bond dimension $2$ to each vertex $v \in V$ and assigning bond dimension $2$ to each coupler edge $e \in E$ gives $\mathrm{Area}_{\min}(G; L) = \min_{A \subseteq V}(|L \triangle A| + |E(A, V \setminus A)|)$ as in Definition~\ref{def:tn}. Table~\ref{tab:chip-topologies}, Table~\ref{tab:beyond-planar}, and Figure~\ref{fig:chip} summarize our benchmarks from unit cells ($N = 4$ to $21$) up to processor scale ($N = 49$ to $135$) and non-planar 105-qubit designs, explicitly distinguishing the \textbf{Lean~4 machine-checked 4-site plaquette theorem} ($2 \times 2$ square plaquette $\Cluster = 2\sqrt{2}$, Theorem~\ref{thm:1.8}) from the \textbf{exact numerical graph-state scaling benchmarks} on larger lattices ($N \ge 16$).
+matching Definition~\ref{def:crofton-square} on the 2D unit square ($w_1 = 1 - \frac{\sqrt{2}}{2}$, $w_2 = \sqrt{2} - 1$). By Hein, Eisert, and Briegel~\cite{hein2004}, every stabilizer graph state $|G\rangle$ has maximally mixed reduced density matrix $\rho_L(|G\rangle)$ on every bipartition $L$ with exact entropy $S(L; |G\rangle) = \rank_{\mathbb{F}_2}(A_{L, L^c}) = \log_2 \rank_L(|G\rangle)$ (where $A_{L, L^c}$ is the cross-cut adjacency submatrix). Consequently, every graph state $|G\rangle$ is identically cut-rank-tight and satisfies
+\[
+  \Phi^{\mathrm{raw}}(|G\rangle) = \Phi(|G\rangle) = \Phi^\infty(|G\rangle) = B(|G\rangle) =: \Phi_{\mathrm{QTE}}(G)
+\]
+for every nonnegative cut weighting: SLOCC filtering and multi-copy regularization play no role on stabilizer graph states, and Section~5.2 therefore measures pure geometric Crofton cut-rank capacity. We compare $\Phi_{\mathrm{QTE}}(G)$ against the Crofton-weighted \emph{homologous Ryu--Takayanagi min-cut bound} $\Phi_{\mathrm{RT}}(G) := \sum_{\{L,L^c\}} w(L)\,\mathrm{Area}_{\min}(G; L)$, where attaching a unit-capacity boundary leg of bond dimension $2$ to each vertex $v \in V$ and assigning bond dimension $2$ to each coupler edge $e \in E$ gives $\mathrm{Area}_{\min}(G; L) = \min_{A \subseteq V}(|L \triangle A| + |E(A, V \setminus A)|)$ as in Definition~\ref{def:tn}. We report the homologous RT saturation ratio $\mathrm{RT\ Sat.} := (\Phi_{\mathrm{QTE}}(G) / \Phi_{\mathrm{RT}}(G)) \times 100\%$ and the total Euclidean wire length $L_{\mathrm{wire}} := \sum_{(u,v)\in E} \|x_u - x_v\|_2$. Full coordinate formulas, boundary cutouts, edge-selection rules, and deterministic random seeds for all 20 processor graphs are given in Appendix~\ref{app:graphs}. Table~\ref{tab:chip-topologies}, Table~\ref{tab:beyond-planar}, and Figure~\ref{fig:chip} summarize our benchmarks from unit cells ($N = 4$ to $21$) up to processor scale ($N = 49$ to $135$) and non-planar 105-qubit designs, explicitly distinguishing the \textbf{Lean~4 machine-checked 4-site plaquette theorem} ($\Phi_{\mathrm{QTE}}(\Cluster) = 2\sqrt{2}$, Theorem~\ref{thm:1.8}; $\Phi_{\mathrm{RT}}$ is evaluated directly from Definition~\ref{def:tn}) from the \textbf{exact numerical graph-state scaling benchmarks} on larger lattices ($N \ge 16$).
 
 \begin{table}[t]
 \centering
-\caption{Crofton-weighted raw graph-state entanglement capacity $\Phi_{\mathrm{QTE}}$ and homologous Ryu--Takayanagi (RT) min-cut bound $\Phi_{\mathrm{RT}}$ from unit cells ($N = 4$--$21$) to processor scale ($N = 49$--$135$) with unit nearest-neighbor coupler spacing. Only the $2\times 2$ square plaquette ($\Cluster$) is machine-checked in Lean~4 (Theorem~\ref{thm:1.8}); all larger lattices ($N \ge 16$) are exact numerical graph-state benchmarks, not Lean-verified theorems.}
+\caption{Crofton-weighted graph-state entanglement capacity $\Phi_{\mathrm{QTE}}$ and homologous Ryu--Takayanagi (RT) min-cut bound $\Phi_{\mathrm{RT}}$ from unit cells ($N = 4$--$21$) to processor scale ($N = 49$--$135$) with unit nearest-neighbor coupler spacing. For the $2\times 2$ square plaquette ($\Cluster$), $\Phi_{\mathrm{QTE}} = 2\sqrt{2}$ is machine-checked in Lean~4 (Theorem~\ref{thm:1.8}); all larger lattices ($N \ge 16$) are exact numerical graph-state benchmarks, not Lean-verified theorems.}
 \label{tab:chip-topologies}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{l c c c c c c l}
@@ -759,7 +772,7 @@ matching Definition~\ref{def:crofton-square} on the 2D unit square ($w_1 = 1 - \
 \textbf{Processor Topology} & $N$ & $|E|$ & $\Phi_{\mathrm{QTE}}$ & $\Phi_{\mathrm{QTE}}/N$ & $\Phi_{\mathrm{RT}}$ & \textbf{RT Sat.} & \textbf{Provenance} \\
 \midrule
 \multicolumn{8}{l}{\emph{Unit-Cell Baselines ($N = 4$--$21$)}} \\
-2D Square Plaquette ($2\times 2$, $\Cluster$) & 4 & 4 & $2.8284$ & $0.7071$ & $2.8284$ & $100.0\%$ & Lean 4 exact (Thm.~\ref{thm:1.8}) \\
+2D Square Plaquette ($2\times 2$, $\Cluster$) & 4 & 4 & $2.8284$ & $0.7071$ & $2.8284$ & $100.0\%$ & Lean 4 for $\Phi_{\mathrm{QTE}}$ (Thm.~\ref{thm:1.8}) \\
 2D Square Grid ($4\times 4$) & 16 & 24 & $16.9706$ & $1.0607$ & $20.9443$ & $81.0\%$ & Exact numerical scaling \\
 IBM Heavy-Hex (2-cell, 21q) & 21 & 22 & $20.1244$ & $0.9583$ & $20.9282$ & $96.2\%$ & Exact numerical scaling \\
 Triangular Lattice ($4\times 4$, 16q) & 16 & 33 & $16.8167$ & $1.0510$ & $22.9979$ & $73.1\%$ & Exact numerical scaling \\
@@ -792,7 +805,7 @@ Willow 105q (Pure 2D Square) & 105 & 189 & $1.2732$ & $0.7073$ & $0.7073$ & $72.
 Willow $+$ $20\%$ Diag $(1,1)$ [triangles] & 105 & 227 & $1.2898$ & $0.5966$ & $0.5579$ & $60.4\%$ \\
 Willow $+$ $20\%$ Knight $(2,1)$ [bipartite] & 105 & 227 & $1.4174$ & $0.6556$ & $0.5432$ & $60.9\%$ \\
 Same deg-4: $25\%$ Knight swap [bipartite] & 105 & 189 & $1.3719$ & $0.7622$ & $0.5830$ & $70.0\%$ \\
-Same deg-4: $50\%$ Knight swap [bipartite] & 105 & 189 & $1.5370$ & $0.8539$ & $0.5704$ & $70.8\%$ \\
+Same deg-4: $40.2\%$ Knight swap ($76/189$, deg-4 max) & 105 & 189 & $1.5370$ & $0.8539$ & $0.5704$ & $70.8\%$ \\
 Pure Knight ($\deg \le 4$) [bipartite] & 105 & 189 & $2.1213$ & $1.1785$ & $0.5270$ & $71.4\%$ \\
 Willow $+$ $10\%$ qLDPC chords & 105 & 208 & $1.5688$ & $0.7919$ & $0.6299$ & $66.5\%$ \\
 Willow $+$ $20\%$ qLDPC chords & 105 & 227 & $1.9841$ & $0.9178$ & $0.6060$ & $68.1\%$ \\
@@ -812,7 +825,7 @@ Willow $+$ $20\%$ qLDPC chords & 105 & 227 & $1.9841$ & $0.9178$ & $0.6060$ & $6
 Three structural conclusions emerge from Tables~\ref{tab:chip-topologies}--\ref{tab:beyond-planar} and Figure~\ref{fig:chip}:
 \begin{enumerate}
   \item \textbf{Planar Pareto knee (Euler's formula):} Every triangle-free planar graph has average degree strictly below $4$, placing the 105q 2D Square lattice ($1.2732$~bits/q, $+26.3\%$ over 135q Heavy-Hex) at the planar triangle-free ceiling. Adding further planar couplers inevitably creates triangles (3-cycles) that induce $\mathbb{F}_2$-rank collisions across linear cuts: 100q Triangular adds $+45\%$ more couplers per qubit for only $+2.8\%$ additional per-qubit capacity ($1.3085$~bits/q) while crashing RT saturation to $55.4\%$.
-  \item \textbf{Bipartite parity versus wire-length tax:} Leaving planarity while preserving bipartiteness avoids odd-cycle collisions. At the exact same coupler count ($|E| = 189$, maximum degree $4$), replacing nearest-neighbor edges by bipartite $(\pm 2, \pm 1)$ knight airbridges increases per-qubit capacity over Willow by $+20.7\%$ ($50\%$ swap, $1.5370$~bits/q) up to $+66.6\%$ (pure knight, $2.1213$~bits/q), and adding $20\%$ knight couplers outperforms adding $20\%$ diagonal $(1,1)$ couplers by $8.7\times$ per added coupler ($+11.3\%$ vs.\ $+1.3\%$). Conversely, when normalized by \emph{total Euclidean wire length} ($\Phi_{\mathrm{QTE}}/L_{\mathrm{wire}}$), planar nearest-neighbor layouts ($0.7073$--$0.8834$) remain optimal because non-local couplers pay a geometric routing-length tax ($0.5270$--$0.6299$ for knight/qLDPC, $0.3546$ for the 4-regular expander).
+  \item \textbf{Bipartite parity versus wire-length tax:} Leaving planarity while preserving bipartiteness avoids odd-cycle collisions. At the exact same coupler count ($|E| = 189$, maximum degree $4$), replacing nearest-neighbor edges by bipartite $(\pm 2, \pm 1)$ knight airbridges increases per-qubit capacity over Willow by $+20.7\%$ ($40.2\%$ realized swap, $76/189$ edges at degree-4 saturation, $1.5370$~bits/q) up to $+66.6\%$ (pure knight, $2.1213$~bits/q), and adding $20\%$ knight couplers outperforms adding $20\%$ diagonal $(1,1)$ couplers by $8.7\times$ per added coupler ($+11.3\%$ vs.\ $+1.3\%$). Conversely, when normalized by \emph{total Euclidean wire length} ($\Phi_{\mathrm{QTE}}/L_{\mathrm{wire}}$), planar nearest-neighbor layouts ($0.7073$--$0.8834$) remain optimal because non-local couplers pay a geometric routing-length tax ($0.5270$--$0.6299$ for knight/qLDPC, $0.3546$ for the 4-regular expander).
   \item \textbf{Noiseless and QEC scope caveats:} All entries in Tables~\ref{tab:chip-topologies}--\ref{tab:beyond-planar} are noiseless pure stabilizer graph-state benchmarks, not noisy circuit fidelities or fault-tolerant QEC thresholds. In hardware, higher spatial entanglement capacity must be traded against crosstalk, airbridge yield, and gate clock rates (for example, neutral-atom 4-regular expanders achieve $\approx 3\times$ higher spatial capacity than 105q 2D Square while operating at slower Rydberg/shuttling clock speeds).
 \end{enumerate}
 
@@ -825,7 +838,7 @@ All 25 formal theorem statements (Theorems~\ref{thm:1.1}--\ref{thm:4.3}) are for
 \begin{center}
   \url{https://github.com/dionyziuz/quantum-tensor-entropy-palomar}
 \end{center}
-(author contact: \texttt{marvin@dionyziuz.com}). The build has zero external Lean dependencies, zero \texttt{sorry} placeholders in \texttt{Solution.lean} (and zero \texttt{sorry} in all definitions of \texttt{Challenge.lean}), zero \texttt{admit}, zero kernel-bypassing reflection tactics, and compiles with zero warnings under \texttt{-DwarningAsError=true} (six stylistic warning linters are disabled in \texttt{Solution/Part1..4.lean}: \emph{unusedVariables}, \emph{deprecated}, \emph{unusedSimpArgs}, \emph{unusedTactic}, \emph{unnecessarySeqFocus}, and \emph{unreachableTactic}). Every theorem depends strictly on Lean's three standard axioms:
+(author contact: \texttt{marvin@dionyziuz.com}). The specification file \texttt{Challenge.lean} (containing the 25 deliberate theorem-body \texttt{sorry} placeholders and zero \texttt{sorry} in definitions) resides in the repository root, while the arXiv ancillary directory \texttt{paper/anc/} packages the standalone zero-\texttt{sorry} \texttt{Solution} Lake build (\texttt{defaultTargets = ["Solution"]}) together with \texttt{QTECore.lean} as a byte-identical archival copy of \texttt{Solution.lean} for Palomar preflight parity. The build has zero external Lean dependencies beyond Mathlib, zero \texttt{sorry} placeholders in \texttt{Solution.lean}, zero \texttt{admit}, zero kernel-bypassing reflection tactics, and compiles with zero warnings under \texttt{-DwarningAsError=true} (six stylistic warning linters are disabled in \texttt{Solution/Part1..4.lean}: \emph{unusedVariables}, \emph{deprecated}, \emph{unusedSimpArgs}, \emph{unusedTactic}, \emph{unnecessarySeqFocus}, and \emph{unreachableTactic}). Every theorem depends strictly on Lean's three standard axioms:
 \[
   [\texttt{propext},\; \texttt{Classical.choice},\; \texttt{Quot.sound}].
 \]
@@ -863,25 +876,107 @@ Theorem~\ref{thm:2.3} & \texttt{QTE.reg\_mono} & $\PhiSqInf(A \cdot T) \le \PhiS
 Theorem~\ref{thm:2.4} & \texttt{QTE.reg\_pow} & $\PhiSqInf(T^{\otimes m}) = m\,\PhiSqInf(T)$ ($T \ne 0, m \ge 1$) \\
 Theorem~\ref{thm:2.5} & \texttt{QTE.reg\_superadd} & $\PhiSqInf(T) + \PhiSqInf(U) \le \PhiSqInf(T \otimes U)$ ($T, U \ne 0$) \\
 Theorem~\ref{thm:2.6} & \texttt{QTE.reg\_add\_of\_rank\_tight} & Exact additivity for cut-rank-tight $T, U \ne 0$ \\
-Theorem~\ref{thm:2.7} & \texttt{QTE.reg\_add\_diagonal\_right} & Exact additivity with $\mathrm{diagonal}(4, q)$ ($q \ge 1$) \\
+Theorem~\ref{thm:2.7} & \texttt{QTE.reg\_add\_diagonal\_right} & Exact additivity with $\mathrm{diagonal}(4, q)$ ($T \ne 0$ rank-tight, $q \ge 1$) \\
 Theorem~\ref{thm:2.8} & \texttt{QTE.reg\_directSum\_lse} & $\ZetaSqInf(T_1) + \ZetaSqInf(T_2) \le \ZetaSqInf(T_1 \oplus T_2)$ ($T_1, T_2 \ne 0$) \\
 \midrule
-Theorem~\ref{thm:3.1} & \texttt{QTE.w4\_tensorProd\_le} & Cut-rank upper bound on $\PhiSqInf(W_4 \otimes U)$ ($r_{01}, r_{12} \ge 1$) \\
-Theorem~\ref{thm:3.2} & \texttt{QTE.w4\_tensorProd\_add\_of\_rank\_tight} & Exact additivity of $W_4 \otimes U$ for 1-body full-dim-tight, 2-body cut-rank-tight $U$ \\
+Theorem~\ref{thm:3.1} & \texttt{QTE.w4\_tensorProd\_le} & Cut-rank upper bound on $\PhiSqInf(W_4 \otimes U)$ ($U \ne 0$, $r_{01}, r_{12} \ge 1$) \\
+Theorem~\ref{thm:3.2} & \texttt{QTE.w4\_tensorProd\_add\_of\_rank\_tight} & Exact additivity of $W_4 \otimes U$ ($U \ne 0$ 1-body dim-tight, 2-body rank-tight) \\
 Theorem~\ref{thm:3.3} & \texttt{QTE.regZeta\_D02\_directSum\_D13} & $\ZetaSqInf(D_{02} \oplus D_{13}) = \ZetaSqInf(D_{02}) + \ZetaSqInf(D_{13})$ \\
 Theorem~\ref{thm:3.4} & \texttt{QTE.regZeta\_D02q\_directSum\_D13q} & Exact $\ZetaSqInf$ additivity \& closed forms on $D_{02}^{(q)} \oplus D_{13}^{(q)}$ ($\forall q \ge 1$) \\
 Theorem~\ref{thm:3.5} & \texttt{QTE.regCrofton\_E01\_directSum\_E12\_le} & Non-trivial sub-naive upper bound on $\PhiSqInf(E_{01} \oplus E_{12})$ \\
 Theorem~\ref{thm:3.6} & \texttt{QTE.regCrofton\_E01\_directSum\_E12\_lt\_naive} & Strict separation of $\PhiSqInf(E_{01} \oplus E_{12})$ below naive bound \\
 \midrule
-Theorem~\ref{thm:4.1} & \texttt{QTE.crofton\_le\_rt\_mincut} & Crofton $\le$ RT min-cut; $\AME$ saturation; H-bridge separation \\
-Theorem~\ref{thm:4.2} & \texttt{QTE.general\_Rd\_reg\_additive} & General $\R^d$ regularization, rank/dim-tight additivity, width $2$ \\
-Theorem~\ref{thm:4.3} & \texttt{QTE.laminar\_zero\_gap} & Zero gap \& 1-copy additivity on single cuts and laminar bipartite products \\
+Theorem~\ref{thm:4.1} & \texttt{QTE.crofton\_le\_rt\_mincut} & Crofton $\le$ RT min-cut (inj.\ $\mathrm{bdry}$, $T \ne 0$); $\AME$ sat.; H-bridge gap \\
+Theorem~\ref{thm:4.2} & \texttt{QTE.general\_Rd\_reg\_additive} & General $\R^d$ reg., rank/dim-tight add.\ ($T, U \ne 0$, $\mu \ge 0$), width $2$ \\
+Theorem~\ref{thm:4.3} & \texttt{QTE.laminar\_zero\_gap} & Zero gap \& 1-copy add.\ on single cuts ($c \ge 0$) \& laminar $M_{01}\otimes M_{23}$ ($w \ge 0$) \\
 \end{longtable}
 }
 
 % =============================================================================
+\appendix
+\section{Self-Contained Proof Certificates and Zero-Padding Invariance}
+\label{app:certificates}
+% =============================================================================
+
+For human refereeability without inspecting the 25,835-line Lean~4 implementation, we collect the explicit analytic bounds, polynomial numerators, witness filters, and coupled bucket inequalities used in Theorems~\ref{thm:1.1}, \ref{thm:1.2}, \ref{thm:1.5}, and~\ref{thm:3.5}, together with the elementary proof of zero-padding invariance.
+
+\subsection{Theorem~\ref{thm:1.1}: Exact Purity Envelopes and Bloch Numerators}
+
+Let $\rho$ be a density matrix with eigenvalues $\{\lambda_i\}$ and purity $P = \Tr(\rho^2) = \sum_i \lambda_i^2$.
+\begin{itemize}
+  \item \textbf{1-qubit tangent bound ($d = 2$):} Writing $\lambda = (\frac{1+\delta}{2}, \frac{1-\delta}{2})$ gives $P = \frac{1+\delta^2}{2}$ and $S(\rho) = 1 - \frac{1}{2\ln 2}\sum_{m \ge 1} \frac{\delta^{2m}}{m(2m-1)} \le 1 - \frac{\delta^2}{2\ln 2} = c_0^{(2)} - c_1^{(2)} P$, with exact tangent constants $c_0^{(2)} = 1 + \frac{1}{2\ln 2} \approx 1.721348$ and $c_1^{(2)} = \frac{1}{\ln 2} \approx 1.442695$ (so $w_1 c_1^{(2)} \approx 0.422556 > 4225/10000$).
+  \item \textbf{2-qubit global piecewise-1D envelope ($d = 4$):} Note that the uniform-state tangent with slope $c_1^{(4)} = \frac{12}{5} = 2.4$ (giving $c_0 = 2 + \frac{12}{5}\cdot\frac{1}{4} = 2.6$) is \emph{not} globally valid on the 4-simplex $\Delta_3$: $S(\lambda) + \frac{12}{5}\sum_{i=1}^4 \lambda_i^2$ attains a non-uniform maximum $\approx 2.607833 > 2.6$ near $(0.7699, 0.0767, 0.0767, 0.0767)$. Instead, \texttt{Solution/Part1.lean} proves the globally valid piecewise 1D inequality $-x\ln x + \frac{12}{5}(\ln 2) x^2 \le \frac{191}{100}(\ln 2) x + \frac{181}{1000}\ln 2$ on $[0, 1]$ (split at $x = \frac{13}{20}$), which sums over four eigenvalues ($\sum_{i=1}^4 \lambda_i = 1$) to $S(\rho) \le c_0^{(4)} - \frac{12}{5} P$ with $c_0^{(4)} = 1.91 + 4(0.181) = 2.634$ (and $w_2 c_1^{(4)} \approx 0.994113 > 9940/10000$).
+\end{itemize}
+With $r_j := \|u_j\|^2 < 1$, $a := \langle u_1, u_2 \rangle$, $b := \langle u_1, u_3 \rangle$, $c := \langle u_2, u_3 \rangle$, and $D = 8a + 8c + 4b + 12$, the four single-site purity numerators $D^2 \Tr(\rho_{\{s\}}^2)$ sum to $N_1 = N_{\{0\}} + N_{\{1\}} + N_{\{2\}} + N_{\{3\}}$ and the two adjacent-pair purity numerators sum to $N_2 = N_{\{0,1\}} + N_{\{1,2\}}$, where:
+\begin{align*}
+  N_{\{1\}} &= 64a^2 + 64ab + 128ac + 192a + 16b^2 + 64bc + 96b + 32c^2(r_1+1) + 64c(r_1+2) \\
+            &\quad - 32r_1 r_2 - 8r_1 r_3 + 72r_1 + 32r_2 + 8r_3 + 72, \\
+  N_{\{2\}} &= 64a^2 + 64ab + 128ac + 192a + 8b^2(r_2+1) + 64bc - 16b(r_2-7) + 64c^2 + 192c \\
+            &\quad - 32r_1 r_2 + 32r_1 - 32r_2 r_3 + 72r_2 + 32r_3 + 72, \\
+  N_{\{0,1\}} &= 32a^2(r_3+1) + 64ab + 128ac + 64a(r_3+2) + 8b^2(r_2+1) + 64bc - 16b(r_2-7) \\
+              &\quad + 64c^2 + 192c - 20r_1 r_2 r_3 - 12r_1 r_2 + 12r_1 r_3 + 20r_1 + 20r_2 r_3 + 20r_2 + 20r_3 + 84,
+\end{align*}
+with $N_{\{3\}}$ obtained from $N_{\{1\}}$ by $(r_1, a) \leftrightarrow (r_3, c)$, $N_{\{1,2\}}$ from $N_{\{0,1\}}$ by $(r_1, a) \leftrightarrow (r_3, c)$, and $N_{\{0\}}$ symmetrically by gauge cyclic invariance. Since $4225 N_1 + 9940 N_2 \ge 19950 D^2$ on $\{r_j < 1\}$ (via the $3\times 3$ Gram matrix determinant $\det G(u_1,u_2,u_3) \ge 0$, \texttt{Solution/Part2.lean}), we obtain $\PhiSq(\Bmix) \le 4w_1 c_0^{(2)} + 2w_2 c_0^{(4)} - 1.995 \approx 2.203761 < 2.21$.
+
+\subsection{Theorems~\ref{thm:1.2} and~\ref{thm:1.5}: Explicit $\GL_4(\C)^4$ Diagonal Witness Filters}
+
+Both strict single-copy lower bounds are witnessed by explicit integer diagonal filters in $\GL_4(\C)^4$ (indexed in lexicographic order $\{00, 01, 10, 11\}$):
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:1.2} ($\Bmix \otimes \Bmix$):} $A_0 = A_2 = \mathrm{diag}(2, 1, 1, 2)$ and $A_1 = A_3 = \mathrm{diag}(1, 2, 2, 1)$, yielding $S(\{s\}) \ge 1.92194$ and $S(\{0,1\}) = S(\{1,2\}) \ge 2.64376$, hence $\PhiSq^{\mathrm{raw}}(A \cdot (\Bmix\otimes\Bmix)) > 4.4418 > 4.44$.
+  \item \textbf{Theorem~\ref{thm:1.5} ($W_4 \otimes \Bmix$):} $A_0 = A_1 = A_2 = A_3 = \mathrm{diag}(2, 3, 3, 1)$, yielding $\PhiSq^{\mathrm{raw}}(A \cdot (W_4 \otimes \Bmix)) > 3.99 > 3.9889 > \PhiSq(W_4) + \PhiSq(\Bmix)$.
+\end{itemize}
+
+\subsection{Theorem~\ref{thm:3.5}: Coupled Bucket-Entropy Linear Combination}
+
+On $F := A \cdot (E_{01} \oplus E_{12})^{\otimes n}$ ($A \in \GL^4$), local dimension bounds give $S(\{1\}; F) \le 2n$ and $S(\{3\}; F) \le n$, cut-rank bounds give $S(\{0,1\}; F), S(\{1,2\}; F) \le n\log_2 3$, and QR triangularization with bucket cardinality bounds (\texttt{Solution/Part4.lean}) yields the two coupled inequalities
+\[
+  S(\{0\}; F) + S(\{0,1\}; F) \le 3n + 2\log_2(n+1), \qquad
+  S(\{2\}; F) + S(\{1,2\}; F) \le 3n + 2\log_2(n+1).
+\]
+Since $w_2 - w_1 = \frac{3\sqrt{2}}{2} - 2 > 0$, regrouping the Crofton functional gives
+\begin{align*}
+  \PhiSq^{\mathrm{raw}}(F)
+  &= w_1\big[(S(\{0\}) + S(\{0,1\})) + (S(\{2\}) + S(\{1,2\})) + S(\{1\}) + S(\{3\})\big] \\
+  &\quad + (w_2 - w_1)\big(S(\{0,1\}) + S(\{1,2\})\big) \\
+  &\le 9 w_1 n + 2\!\left(\frac{3\sqrt{2}}{2} - 2\right) n \log_2 3 + 4 w_1 \log_2(n+1).
+\end{align*}
+Dividing by $n$ and letting $n \to \infty$ gives Theorem~\ref{thm:3.5}.
+
+\subsection{Zero-Padding Invariance and Rectangular Strassen Restrictions}
+
+\begin{proposition}[Zero-Padding Invariance]
+\label{prop:zero-pad}
+Let $T \in \mathrm{Tensor}(4, d)$ be nonzero, and let $\widetilde{T} \in \mathrm{Tensor}(4, \tilde{d})$ ($\tilde{d}(s) \ge d(s)$) be obtained by zero-padding $T$ on coordinates $i_s \ge d(s)$. Then $\PhiSq(\widetilde{T}^{\otimes k}) = \PhiSq(T^{\otimes k})$ for every $k \ge 1$, hence $\PhiSqInf(\widetilde{T}) = \PhiSqInf(T)$.
+\end{proposition}
+
+\begin{proof}
+For any $A_s \in \GL_{\tilde{d}(s)}(\C)$, write its $d(s)$-column restriction to the active subspace as $A_s|_{\C^{d(s)}} = V_s R_s$ via polar/QR decomposition, where $V_s : \C^{d(s)} \to \C^{\tilde{d}(s)}$ is an isometry ($V_s^\dagger V_s = I_{d(s)}$) and $R_s \in \GL_{d(s)}(\C)$. Since local isometries preserve all reduced density matrix spectra and $A_s$ acts on $\widetilde{T}$ only through $A_s|_{\C^{d(s)}}$, we have $\PhiSq^{\mathrm{raw}}(A \cdot \widetilde{T}) = \PhiSq^{\mathrm{raw}}(R \cdot T) \le \PhiSq(T)$. Conversely, extending any $R_s \in \GL_{d(s)}(\C)$ by $I_{\tilde{d}(s) - d(s)}$ gives $\PhiSq(T) \le \PhiSq(\widetilde{T})$. Applying this to $T^{\otimes k}$ for all $k \ge 1$ yields $\PhiSqInf(\widetilde{T}) = \PhiSqInf(T)$.
+\end{proof}
+
+Combining Proposition~\ref{prop:zero-pad} with Theorem~\ref{thm:2.3} extends monotonicity to arbitrary rectangular Strassen restrictions $A_s : \C^{d_T(s)} \to \C^{d_U(s)}$ (by padding $T$ and $U$ to $\max(d_T(s), d_U(s))$), and projecting $U$ to its local supports $\C^{\rank_{\{s\}}(U)}$ strengthens Theorem~\ref{thm:3.2} to all cut-rank-tight $U$.
+
+% =============================================================================
+\section{Reproducible Processor-Graph Specifications (Tables~\ref{tab:chip-topologies}--\ref{tab:beyond-planar})}
+\label{app:graphs}
+% =============================================================================
+
+Every graph in Tables~\ref{tab:chip-topologies}--\ref{tab:beyond-planar} is constructed deterministically as follows (using Python's Mersenne Twister \texttt{random.Random(seed)} where randomized, 2D Crofton midpoint quadrature with $n_\theta = 1024$ angles on $[0,\pi)$ [$n_\theta = 2048$ on $4\times 4$ Square and Heavy-Hex 21q], 3D upper-hemisphere Fibonacci quadrature with $n_{\mathrm{dirs}} = 1000$--$2000$ directions, exact $\mathbb{F}_2$ Gaussian elimination for $S(L; |G\rangle)$, and exact Dinic max-flow for $\mathrm{Area}_{\min}(G; L)$):
+\begin{itemize}
+  \item \textbf{2D Square Grids ($2\times 2$, $4\times 4$, $7\times 7$):} Integer grid $\{0,\dots,n_x-1\} \times \{0,\dots,n_y-1\}$ with unit horizontal and vertical edges.
+  \item \textbf{Willow 105q (Pure 2D Square):} The $11 \times 10$ integer grid $\{0,\dots,10\}\times\{0,\dots,9\}$ with five corner sites removed: $\{(0,0), (10,0), (0,9), (10,9), (1,0)\}$ ($N = 105$, $|E| = 189$, $L_{\mathrm{wire}} = 189$).
+  \item \textbf{IBM Heavy-Hex ($n_c \times n_r$ cells: $1\times 2$ [21q], $3\times 3$ [68q], $5\times 4$ [135q]):} Hexagon centers $(3c,\; 2\sqrt{3}r + \sqrt{3}(c \bmod 2))$ for $0 \le c < n_c$, $0 \le r < n_r$, radius-$2$ regular hexagon vertices $(c_x + 2\cos\frac{k\pi}{3}, c_y + 2\sin\frac{k\pi}{3})$ ($k=0,\dots,5$, deduplicated to $10^{-5}$), with every hexagon edge subdivided by its midpoint into two unit-length edges.
+  \item \textbf{Triangular ($n_x \times n_y$: $4\times 4$, $10\times 10$):} Vertices $(x + \frac{1}{2}y, \frac{\sqrt{3}}{2}y)$ for $0 \le x < n_x$, $0 \le y < n_y$, connected along $(1,0), (0,1), (-1,1)$.
+  \item \textbf{3D Bilayer ($n_x \times n_y \times 2$: $3\times 3\times 2$, $7\times 7\times 2$):} Vertices $\{0,\dots,n_x-1\}\times\{0,\dots,n_y-1\}\times\{0,1\}$ with unit edges along $x, y, z$.
+  \item \textbf{2D Honeycomb ($9 \times 6$, 108q):} Two-sublattice brick coordinates $(1.5c,\; \sqrt{3}r + \frac{\sqrt{3}}{2}(c \bmod 2))$ and $(1.5c + 1,\; \sqrt{3}r + \frac{\sqrt{3}}{2}(c \bmod 2))$ for $0 \le c < 9$, $0 \le r < 6$, connecting all pairs at Euclidean distance $1$.
+  \item \textbf{Willow $+$ 20\% Diag / Knight (\texttt{seed=42}):} Starting from Willow 105q, shuffle all non-adjacent coordinate-offset pairs ($\{(\pm 1, \pm 1)\}$ for Diag, $\{(\pm 2,\pm 1), (\pm 1,\pm 2)\}$ for Knight) and greedily add $38$ edges subject to $\deg(u), \deg(v) < 6$.
+  \item \textbf{Same deg-4 Knight Swaps (\texttt{seed=42}):} Shuffle Willow's 189 unit edges, remove up to $\lfloor 189 f + 0.5 \rfloor$ edges whose endpoints both have current degree $\ge 3$ ($f = 0.25$ removes $47$; $f = 0.50$ saturates at $76$ removable edges, $40.2\%$), then greedily add the same number of shuffled knight edges subject to $\deg \le 4$. \textbf{Pure Knight ($\deg \le 4$, \texttt{seed=42}):} Greedily add shuffled knight edges on Willow 105q coordinates subject to $\deg \le 4$ ($|E| = 189$).
+  \item \textbf{Willow $+$ 10\% / 20\% qLDPC Chords (\texttt{seed=42}):} Shuffle non-adjacent Willow pairs with $2.5 \le \|x_u - x_v\|_2 \le 5.5$ and greedily add $19$ ($10\%$) or $38$ ($20\%$) triangle-free edges (no common neighbor) subject to $\deg \le 5$.
+  \item \textbf{105q 4-Reg Expander (\texttt{seed=7}):} On Willow 105q coordinates, run 40 greedy passes over shuffled degree-$<4$ vertices, pairing each $u$ with a random non-adjacent degree-$<4$ vertex $v$ sharing no common neighbor ($|E| = 210$).
+\end{itemize}
+
+% =============================================================================
 {\raggedright
-\begin{thebibliography}{19}
+\begin{thebibliography}{28}
 
 \bibitem{strassen1987}
 V.~Strassen,
@@ -1008,8 +1103,60 @@ JHEP \textbf{11} (2016), 009,
 \bibitem{openai2026}
 OpenAI,
 \emph{Euclidean Geometry in the Asymptotic Spectrum of Tensors},
-Preprint, November 2026,
-\url{https://github.com/openai/math}.
+Preprint, November 24, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{higuchisudbery2000}
+A.~Higuchi and A.~Sudbery,
+\emph{How entangled can two couples get?},
+Phys. Lett. A \textbf{273} (2000), no.~4, 213--217,
+\href{https://doi.org/10.1016/S0375-9601(00)00480-1}{doi:10.1016/S0375-9601(00)00480-1},
+\texttt{arXiv:quant-ph/0005013}.
+
+\bibitem{hein2004}
+M.~Hein, J.~Eisert, and H.~J.~Briegel,
+\emph{Multiparty entanglement in graph states},
+Phys. Rev. A \textbf{69} (2004), no.~6, 062311,
+\href{https://doi.org/10.1103/PhysRevA.69.062311}{doi:10.1103/PhysRevA.69.062311},
+\texttt{arXiv:quant-ph/0307130}.
+
+\bibitem{gourwallach2010}
+G.~Gour and N.~R.~Wallach,
+\emph{All maximally entangled four-qubit states},
+J. Math. Phys. \textbf{51} (2010), no.~11, 112201,
+\href{https://doi.org/10.1063/1.3511477}{doi:10.1063/1.3511477},
+\texttt{arXiv:1006.0036}.
+
+\bibitem{gourwallach2013}
+G.~Gour and N.~R.~Wallach,
+\emph{Classification of multipartite entanglement of all finite dimensionality},
+Phys. Rev. Lett. \textbf{111} (2013), no.~6, 060502,
+\href{https://doi.org/10.1103/PhysRevLett.111.060502}{doi:10.1103/PhysRevLett.111.060502}.
+
+\bibitem{vranachristandl2015}
+P.~Vrana and M.~Christandl,
+\emph{Asymptotic entanglement transformation between {W} and {GHZ} states},
+J. Math. Phys. \textbf{56} (2015), no.~2, 022204,
+\href{https://doi.org/10.1063/1.4908106}{doi:10.1063/1.4908106},
+\texttt{arXiv:1310.3244}.
+
+\bibitem{botero2026}
+A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer,
+\emph{On quantum functionals for higher-order tensors},
+Preprint (2026),
+\texttt{arXiv:2604.18283}.
+
+\bibitem{vranazuiddam2026}
+P.~Vrana and J.~Zuiddam,
+\emph{The asymptotic spectrum of tensors is connected},
+Preprint (2026),
+\texttt{arXiv:2611.34664}.
+
+\bibitem{hexagon2026}
+Hexagon Math,
+\emph{Shared-label prices in the asymptotic spectrum of tensors} (and companion note on tree metrics on wires),
+Preprint, December 2026, \texttt{hexagon:2612.01168v1},
+\url{https://hexagonmath.org}.
 
 \end{thebibliography}
 }

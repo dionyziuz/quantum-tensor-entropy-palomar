@@ -293,11 +293,13 @@ For any finite placement `x : Fin N → (Fin d → ℝ)`, finite direction set `
 weights `μ` on `dirs`, and for all nonzero tensors `T, U`: (1) the regularized limit
 `regCroftonSupRd` exists, is bounded by `cutRankBoundRd`, and is power-homogeneous
 (`k * regCroftonSupRd`); (2) `regCroftonSupRd` is superadditive on tensor products;
-(3) `regCroftonSupRd` is strictly additive on tensor products of cut-rank-tight tensors;
-(4) `regCroftonSupRd` is strictly additive on tensor products of full-dimension-tight tensors
-(non-trivial on balanced-cut geometries); (5) on diagonal tensors `diagonal N q` (`q ≥ 1`), both
-single-copy and regularized values equal `(∑_L croftonWeightRd x dirs μ L) * log_2 q`; (6) the
-unit-square discretization recovers total mean width `2`. -/
+(3) `regCroftonSupRd` is exactly additive on tensor products of cut-rank-tight tensors;
+(4) `regCroftonSupRd` is exactly additive on tensor products of full-dimension-tight tensors
+(uses `∏_{s ∈ L} d(s)` rather than `min`; non-trivial on balanced-cut geometries such as `N = 2`
+Bell pairs and collapses to `d = (1, ..., 1)` on convex `N ≥ 3` placements with positive singleton
+weights); (5) on diagonal tensors `diagonal N q` (`q ≥ 1`), both single-copy and regularized values
+equal `(∑_L croftonWeightRd x dirs μ L) * log_2 q`; (6) the unit-square discretization recovers
+segment-normalized total mean width `2`. -/
 theorem general_Rd_reg_additive {N d : ℕ}
     (x : Fin N → (Fin d → ℝ)) (dirs : Finset (Fin d → ℝ)) (μ : (Fin d → ℝ) → ℝ)
     (hμ : ∀ u ∈ dirs, 0 ≤ μ u) :

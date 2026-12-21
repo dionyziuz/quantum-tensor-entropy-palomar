@@ -33,7 +33,7 @@ program and states **25 theorems** organized into four groups:
 - **Theorem 2.8 (`reg_directSum_lse`):** Log-sum-exp super-additivity under direct sums for all nonzero `T₁, T₂`.
 
 ### Group III — Beyond-Rank-Tight Additivity and Crossing-Cut Direct Sums (Theorems 3.1–3.6)
-- **Theorem 3.1 (`w4_tensorProd_le`):** Upper bound on `regSquareCroftonSup (tensorProd W4 U)` via cut-rank factorizations `r01, r12 ≥ 1` of `U`.
+- **Theorem 3.1 (`w4_tensorProd_le`):** Upper bound on `regSquareCroftonSup (tensorProd W4 U)` for nonzero `U` via cut-rank factorizations `r01, r12 ≥ 1` of `U`.
 - **Theorem 3.2 (`w4_tensorProd_add_of_rank_tight`):** Exact regularized additivity `regSquareCroftonSup (tensorProd W4 U) = regSquareCroftonSup W4 + regSquareCroftonSup U` for nonzero 1-body full-dimension-tight, 2-body cut-rank-tight `U` (saturating the ambient 1-body-dimension and 2-body-cut-rank bound `hU_tight`).
 - **Theorem 3.3 (`regZeta_D02_directSum_D13`):** Exact direct-sum additivity `regZeta (directSum D02 D13) = regZeta D02 + regZeta D13`.
 - **Theorem 3.4 (`regZeta_D02q_directSum_D13q`):** Exact direct-sum additivity and closed forms on `D02q q ⊕ D13q q` for every `q ≥ 1`.
@@ -42,14 +42,14 @@ program and states **25 theorems** organized into four groups:
 
 ### Group IV — Finite Holographic RT Bounds, General `ℝ^d` Geometries, and Laminar Zero-Gap (Theorems 4.1–4.3)
 - **Theorem 4.1 (`crofton_le_rt_mincut`):** Crofton entanglement bounded by Crofton-weighted Ryu–Takayanagi min-cut area on finite 4-boundary tensor networks (with injective boundary map and nonzero contraction; adapting the tensor-network min-cut bound of Pastawski et al. 2015 and Hayden et al. 2016 under Czech et al. 2015 Crofton weights), exact saturation on `ame43Net`, and strict bulk bottleneck separation on `hbridgeNet`.
-- **Theorem 4.2 (`general_Rd_reg_additive`):** Regularized Crofton capacity over arbitrary finite placements `x : Fin N → (Fin d → ℝ)` and finite nonnegative direction measures `(dirs, μ)`: for nonzero tensors `T, U`, proves convergence, cut-rank upper bound, power homogeneity, superadditivity, exact additivity on cut-rank-tight and full-dimension-tight tensors (note: Part (4) is non-trivial on balanced-cut geometries), exact diagonal evaluation, and unit-square mean width `2`.
+- **Theorem 4.2 (`general_Rd_reg_additive`):** Regularized Crofton capacity over arbitrary finite placements `x : Fin N → (Fin d → ℝ)` and finite nonnegative direction measures `(dirs, μ)`: for nonzero tensors `T, U`, proves convergence, cut-rank upper bound, power homogeneity, superadditivity, exact additivity on cut-rank-tight (Part 3) and full-dimension-tight tensors (Part 4, using `∏_{s ∈ L} d(s)` rather than `min`, hence non-trivial on balanced-cut geometries such as `N = 2` Bell pairs and collapsing to `d = (1, ..., 1)` on convex `N ≥ 3` placements with positive singleton weights), exact diagonal evaluation, and unit-square segment-normalized mean width `2`.
 - **Theorem 4.3 (`laminar_zero_gap`):** Elementary SVD-whitening zero-gap and single-copy additivity benchmark for arbitrary nonzero 4-partite tensors on any single cut (`c ≥ 0`), and for nonzero bipartite products `bipartiteProd M01 M23` on any nonnegative weight function `w` (`∀ L, 0 ≤ w L`) supported on the 5-cut laminar tree `laminarTreeCuts` (note: bipartite products `M01 ⊗ M23` also saturate the crossing-cut unit-square bound at single copy, so Part (2) does not separate laminar from crossing cut families; general 1-body laminar zero-gap is due to Christandl–Vrana–Zuiddam 2023).
 
 ### Classical / Adapted Baselines vs. Program Contributions & Honest Scope
-- **Classical / adapted baselines:** Group II (Theorems 2.1–2.8, Fekete/Strassen/CVZ structural framework), classical benchmark entries in Theorem 1.8 (`GHZ_4`, `Cluster4`, `AME43`), Theorem 4.1 (Crofton-weighted formalization of the finite tensor-network min-cut and AME saturation bound of Pastawski et al. 2015, Hayden et al. 2016, and Czech et al. 2015), and Theorem 4.3 (elementary single-cut SVD whitening and decoupled bipartite-product laminar baseline).
-- **Program-specific crossing-cut contributions:** Theorems 1.1–1.7 and 3.1–3.6, together with the general-`ℝ^d` discretized Crofton lifting in Theorem 4.2.
+- **Classical / adapted baselines:** Group II (Theorems 2.1–2.8, Fekete/Strassen/CVZ structural framework), classical benchmark entries in Theorem 1.8 (`GHZ_4`, `Cluster4`, `AME43`), Theorem 4.1 (Crofton-weighted formalization of the finite tensor-network min-cut and AME saturation bound of Pastawski et al. 2015, Hayden et al. 2016, and Czech et al. 2015), standard diagonal and unit-square mean-width evaluations in Theorem 4.2(5)–(6), and Theorem 4.3 (elementary single-cut SVD whitening and decoupled bipartite-product laminar baseline).
+- **Program-specific crossing-cut contributions:** Theorems 1.1–1.7 and 3.1–3.6, together with the general-`ℝ^d` discretized Crofton lifting in Theorem 4.2(1)–(4).
 - **Open conjectures (not claimed):** Universal regularized tensor-product additivity `regSquareCroftonSup (tensorProd T U) = regSquareCroftonSup T + regSquareCroftonSup U` for arbitrary non-rank-tight crossing-cut tensors `T, U` (and universal direct-sum additivity of `regZeta`) remains an open conjecture and is **not** claimed in this repository.
-- **Provenance & priority:** Motivated in part by OpenAI's November 2026 preprint *"Euclidean Geometry in the Asymptotic Spectrum of Tensors"* (`https://github.com/openai/math`). Wider literature priority outside the cited references is unknown.
+- **Provenance & priority:** Motivated in part by OpenAI's November 24, 2026 preprint *"Euclidean Geometry in the Asymptotic Spectrum of Tensors"* (`https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026`). Wider literature priority outside the cited references is unknown.
 -/
 
 namespace QTE
@@ -684,11 +684,13 @@ For any finite placement `x : Fin N → (Fin d → ℝ)`, finite direction set `
 weights `μ` on `dirs`, and for all nonzero tensors `T, U`: (1) the regularized limit
 `regCroftonSupRd` exists, is bounded by `cutRankBoundRd`, and is power-homogeneous
 (`k * regCroftonSupRd`); (2) `regCroftonSupRd` is superadditive on tensor products;
-(3) `regCroftonSupRd` is strictly additive on tensor products of cut-rank-tight tensors;
-(4) `regCroftonSupRd` is strictly additive on tensor products of full-dimension-tight tensors
-(non-trivial on balanced-cut geometries); (5) on diagonal tensors `diagonal N q` (`q ≥ 1`), both
-single-copy and regularized values equal `(∑_L croftonWeightRd x dirs μ L) * log_2 q`; (6) the
-unit-square discretization recovers total mean width `2`. -/
+(3) `regCroftonSupRd` is exactly additive on tensor products of cut-rank-tight tensors;
+(4) `regCroftonSupRd` is exactly additive on tensor products of full-dimension-tight tensors
+(uses `∏_{s ∈ L} d(s)` rather than `min`; non-trivial on balanced-cut geometries such as `N = 2`
+Bell pairs and collapses to `d = (1, ..., 1)` on convex `N ≥ 3` placements with positive singleton
+weights); (5) on diagonal tensors `diagonal N q` (`q ≥ 1`), both single-copy and regularized values
+equal `(∑_L croftonWeightRd x dirs μ L) * log_2 q`; (6) the unit-square discretization recovers
+segment-normalized total mean width `2`. -/
 theorem general_Rd_reg_additive {N d : ℕ}
     (x : Fin N → (Fin d → ℝ)) (dirs : Finset (Fin d → ℝ)) (μ : (Fin d → ℝ) → ℝ)
     (hμ : ∀ u ∈ dirs, 0 ≤ μ u) :
