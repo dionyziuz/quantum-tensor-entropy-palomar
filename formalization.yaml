@@ -1,0 +1,414 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantum Tensor Entropy: Regularized Crofton Entanglement, Geometric Superadditivity, and Finite Holographic Bounds"
+  description: >-
+    A self-contained Lean 4 and Mathlib formalization of 25 theorems in multipartite quantum
+    information theory on regularized Crofton-weighted von Neumann cut entanglement functionals
+    over finite Euclidean geometries. Built entirely from scratch on Mathlib's Hermitian matrix
+    spectrum (Matrix.IsHermitian.eigenvalues) with zero custom axioms and zero external Lean
+    dependencies, this repository establishes four groups of results under namespace QTE:
+    (Group I, Theorems 1.1-1.8) Strict single-copy crossing-cut superadditivity on the 4-corner
+    unit square via the crossing-Bell superposition Bmix = |Phi+>_01 |Phi+>_23 + |Phi+>_12 |Phi+>_30
+    (squareCroftonSup Bmix <= 221/100 and squareCroftonSup (Bmix tensorProd Bmix) > 444/100,
+    refuting single-copy tensor-product additivity), strict phase sensitivity between Bmix and
+    BmixI = H + i V, zero-gap cross-tensor catalysis between W4 and Bmix, the exact regularized
+    unit-square Crofton value of the non-rank-tight 4-qubit W state W4, a strict regularized
+    entanglement hierarchy 0 < W4 < GHZ_4 < Bmix and GHZ_4 < Cluster4 < AME43, and a certified
+    benchmark table covering GHZ_4, Cluster4, AME43, W4, and Bmix;
+    (Group II, Theorems 2.1-2.8) Existence of the regularized limit regSquareCroftonSup via
+    Fekete's lemma for all nonzero 4-partite tensors, exact diagonal evaluation 2 log_2 q for
+    q >= 1, SLOCC monotonicity under nonzero-preserving local linear filters, power homogeneity
+    for m >= 1, superadditivity under tensor products, exact regularized additivity on
+    cut-rank-tight tensors and with diagonal right factors, and log-sum-exp super-additivity
+    under direct sums;
+    (Group III, Theorems 3.1-3.6) Beyond-rank-tight regularized additivity for W4 tensorProd U
+    whenever nonzero U is 1-body full-dimension-tight and 2-body cut-rank-tight (admitting
+    cut-rank factorizations r01, r12 >= 1 whose ambient 1-body-dimension and 2-body-cut-rank
+    bound is saturated by regSquareCroftonSup U), exact direct-sum additivity of regZeta on
+    crossing diagonal Bell pairs D02 directSum D13 and its general qudit family D02q q directSum
+    D13q q for all q >= 1, and a non-trivial sub-naive regularized upper bound (approx. 3.020615,
+    0.020615 bits above the numerical target 3.000000) on the crossing adjacent-edge direct sum
+    E01 directSum E12 strictly beating the naive cut-rank bound;
+    (Group IV, Theorems 4.1-4.3) A Crofton-vs-Ryu-Takayanagi min-cut upper bound on arbitrary
+    finite 4-boundary tensor networks with injective boundary map and nonzero contraction (with
+    exact saturation on ame43Net and strict bulk bottleneck separation on hbridgeNet), general
+    R^d regularized Crofton capacity over arbitrary finite placements x : Fin N -> (Fin d -> R)
+    and finite nonnegative direction measures (dirs, mu) for nonzero tensors T, U (existence,
+    cut-rank upper bound, power homogeneity, superadditivity, exact additivity on cut-rank-tight
+    and full-dimension-tight tensors, diagonal evaluation, and unit-square mean width 2), and
+    explicit SVD-whitening zero-gap / single-copy additivity benchmarks for arbitrary nonzero
+    4-partite tensors on any single cut (c >= 0) and for nonzero bipartite products
+    bipartiteProd M01 M23 on any nonnegative weight function w supported on the 5-cut laminar
+    tree laminarTreeCuts (noting that bipartite products also saturate the crossing-cut square
+    at single copy).
+    Universal regularized tensor-product additivity for arbitrary non-rank-tight crossing-cut
+    tensors and universal direct-sum additivity of regZeta remain open conjectures and are
+    not proved or claimed in this repository.
+  authors:
+    - "Edwin Jongsma"
+  license: "MIT"
+  responsible_maintainers:
+    - "Edwin Jongsma"
+
+classification:
+  arxiv: ["quant-ph", "math-ph", "math.CO"]
+  msc2020: ["81P45", "81P42", "15A69", "52A22", "68V20"]
+
+sources:
+  - title: "Quantum Tensor Entropy: Regularized Crofton Entanglement, Geometric Superadditivity, and Finite Holographic Bounds"
+    authors:
+      - "Edwin Jongsma"
+    id: "https://github.com/dionyziuz/quantum-tensor-entropy-palomar"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Standalone Lean 4 formalization and accompanying Quantum Tensor Entropy (QTE) companion
+      manuscript (paper/main.tex) establishing 25 machine-checked theorems on regularized
+      Crofton-weighted von Neumann cut entanglement over finite Euclidean geometries.
+      Partition relative to the cited background literature (Strassen 1987-1991; Ryu &
+      Takayanagi 2006; Czech et al. 2015; Pastawski et al. 2015; Hayden et al. 2016;
+      Christandl, Vrana & Zuiddam 2023; OpenAI Nov 2026): (a) Classical / adapted baselines
+      comprise Group II (Theorems 2.1-2.8, Fekete/Strassen/CVZ structural framework), classical
+      benchmark entries in Theorem 1.8 (GHZ_4, Cluster4, AME43), Theorem 4.1 (Crofton-weighted
+      formalization of the tensor-network min-cut and AME saturation bound of Pastawski et al.
+      2015, Hayden et al. 2016, and Czech et al. 2015), and Theorem 4.3 (elementary single-cut
+      SVD whitening and decoupled bipartite-product laminar baseline); (b) Program-specific
+      crossing-cut contributions comprise Theorems 1.1-1.7 and 3.1-3.6 together with the
+      general-R^d discretized Crofton lifting in Theorem 4.2. Wider literature priority outside
+      the cited references is unknown.
+  - title: "The asymptotic spectrum of tensors"
+    authors:
+      - "Volker Strassen"
+    id: "https://doi.org/10.1515/crll.1988.384.102"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      J. Reine Angew. Math. 384 (1988), 102-152 (together with Strassen 1987, 1991). Introduces
+      the asymptotic spectrum of tensors and multiplicative/additive spectral points motivating
+      the regularized tensor-product and direct-sum study in Groups II-III.
+  - title: "Universal points in the asymptotic spectrum of tensors"
+    authors:
+      - "Matthias Christandl"
+      - "Peter Vrana"
+      - "Jeroen Zuiddam"
+    id: "https://doi.org/10.1090/jams/996"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      J. Amer. Math. Soc. 36 (2023), 31-79 (arXiv:1709.07851). Constructs universal quantum
+      functionals from commuting 1-body marginals, providing the laminar/1-body baseline
+      contrasted with non-laminar crossing-cut Crofton entanglement in Groups I-IV.
+  - title: "Holographic Derivation of Entanglement Entropy from the anti-de Sitter Space/Conformal Field Theory Correspondence"
+    authors:
+      - "Shinsei Ryu"
+      - "Tadashi Takayanagi"
+    id: "https://doi.org/10.1103/PhysRevLett.96.181602"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Phys. Rev. Lett. 96 (2006), 181602. Introduces the holographic minimal-surface entanglement
+      area formula motivating the finite tensor-network min-cut comparison in Theorem 4.1.
+  - title: "Integral geometry and holography"
+    authors:
+      - "Bartlomiej Czech"
+      - "Lampros Lamprou"
+      - "Samuel McCandlish"
+      - "James Sully"
+    id: "https://doi.org/10.1007/JHEP10(2015)175"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      JHEP 10 (2015), 175 (arXiv:1505.05515). Connects Crofton integral geometry and kinematic
+      space to holographic entanglement entropy, motivating the Crofton-weighted cut functionals
+      studied across Groups I-IV.
+  - title: "Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence"
+    authors:
+      - "Fernando Pastawski"
+      - "Beni Yoshida"
+      - "Daniel Harlow"
+      - "John Preskill"
+    id: "https://doi.org/10.1007/JHEP06(2015)149"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      JHEP 06 (2015), 149 (arXiv:1503.06237). Links perfect / absolutely maximally entangled
+      (AME) tensors to holographic tensor-network codes, motivating the AME43 RT-saturation
+      theorem in Theorem 4.1.
+  - title: "Holographic duality from random tensor networks"
+    authors:
+      - "Patrick Hayden"
+      - "Sepehr Nezami"
+      - "Xiao-Liang Qi"
+      - "Nathaniel Thomas"
+      - "Michael Walter"
+      - "Zhao Yang"
+    id: "https://doi.org/10.1007/JHEP11(2016)009"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      JHEP 11 (2016), 009 (arXiv:1601.01694). Establishes the finite tensor-network min-cut upper
+      bound formalized under Crofton weights in Theorem 4.1(1).
+  - title: "Euclidean Geometry in the Asymptotic Spectrum of Tensors"
+    authors:
+      - "OpenAI"
+    year: 2026
+    id: "https://github.com/openai/math"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      November 24, 2026 preprint introducing Euclidean tensor prices and convex-hull mean-width
+      functionals in the asymptotic spectrum of tensors; motivated the present program's
+      unit-square and general-R^d Crofton entanglement functionals. Standard diagonal and
+      mean-width evaluations (Theorems 2.2 and 4.2(5)-(6)) are independently re-derived in pure
+      quantum information theory terms. This repository is 100% standalone Lean 4 + Mathlib with
+      zero external Lean imports.
+
+related_formalizations:
+  - id: "https://github.com/dionyziuz/proof_harness"
+    relationship: "adapts"
+    note: >-
+      Author's MIT-licensed human-in-the-loop Lean 4 proving-harness repository (commit d46729e)
+      used during exploratory proof engineering; this standalone repository hosts the tree-shaken
+      minimal transitive closure (internal helpers reside in privately imported Solution.Part1..4
+      submodules and are not re-exported by Solution.lean, while Solution.Defs is publicly
+      imported) and clean public QTE interface.
+
+status:
+  scope: >-
+    All 25 public theorems in Challenge.lean are proved in Solution.lean with zero sorry, zero
+    admit, zero native_decide, zero warnings under -DwarningAsError=true (with six stylistic
+    warning linters — unusedVariables, deprecated, unusedSimpArgs, unusedTactic,
+    unnecessarySeqFocus, unreachableTactic — disabled in Solution/Part1..4.lean), and only Lean's
+    three standard axioms ([propext, Quot.sound, Classical.choice]). Explicit scope boundaries:
+    (1) Theorem 4.2 (general_Rd_reg_additive) establishes exact regularized tensor-product
+    additivity for nonzero cut-rank-tight and full-dimension-tight tensors over arbitrary finite
+    placements x : Fin N -> (Fin d -> R) and finite nonnegative direction measures (dirs, mu),
+    not for arbitrary non-rank-tight tensors;
+    (2) Theorem 4.3 (laminar_zero_gap) is an explicit SVD-whitening benchmark establishing zero
+    regularization gap and single-copy additivity for arbitrary nonzero 4-partite tensors on any
+    single cut (c >= 0), and for nonzero bipartite product tensors bipartiteProd M01 M23 on any
+    nonnegative weight function w supported on the 5-cut laminar tree laminarTreeCuts (noting
+    that M01 tensorProd M23 also saturates the crossing-cut square at single copy, so Part (2)
+    does not separate laminar from crossing cut families);
+    (3) Universal regularized tensor-product additivity regSquareCroftonSup (tensorProd T U) =
+    regSquareCroftonSup T + regSquareCroftonSup U for arbitrary non-rank-tight crossing-cut
+    tensors T, U and universal direct-sum additivity of regZeta remain open conjectures
+    and are not proved or claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "large language models via human-in-the-loop Lean 4 proving harness"
+      framework: "proof_harness (https://github.com/dionyziuz/proof_harness)"
+      tool_setup: >-
+        Exploratory proof engineering and Lean 4 synthesis carried out with the author's
+        human-in-the-loop Lean 4 proving harness against leanprover/lean4:v4.35.0-rc2 and Mathlib.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation and API inference"
+      prompting_notes: >-
+        Multi-stage human-guided theorem-proving loop with Python numerical checks, modular
+        decomposition, minimal transitive-closure extraction, and zero-warning compilation under
+        -DwarningAsError=true (with six stylistic warning linters disabled in
+        Solution/Part1..4.lean).
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Human problem formulation, mathematical audit of all 25 statements and definitions against
+        quantum information theory, scope boundary specification, literature attribution, and
+        standalone Challenge/Solution packaging.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    All 25 public theorems in Solution.lean were machine-checked by the Lean 4 kernel
+    (v4.35.0-rc2 / Mathlib, zero errors and zero warnings under -DwarningAsError=true with six
+    stylistic warning linters — unusedVariables, deprecated, unusedSimpArgs, unusedTactic,
+    unnecessarySeqFocus, unreachableTactic — disabled in Solution/Part1..4.lean, standard axioms
+    only).
+
+fidelity:
+  divergences: >-
+    All 25 theorems in Challenge.lean are formulated over finite-dimensional complex tensors
+    Tensor n dim = (forall s, Fin (dim s)) -> Complex, with von Neumann cut entropy cutEntropy
+    defined directly via Mathlib's Matrix.IsHermitian.eigenvalues of the normalized reduced
+    density matrix reducedDensityMatrix. Exact formal details:
+    (1) Single-copy unit-square Crofton supremum squareCroftonSup takes the sSup over all
+    locally invertible filter tuples A (localInvertible A) of squareCroftonEntropy
+    (localFilterAct A T), with exact planar Crofton weights w1 = 1 - sqrt 2 / 2 (4 singleton
+    cuts) and w2 = sqrt 2 - 1 (2 adjacent-pair cuts, total mean width 2).
+    (2) Regularized unit-square Crofton entanglement regSquareCroftonSup T is defined directly
+    via sSup over k >= 1 of squareCroftonSup (tensorPow4 T k) / k (0 when T = 0), and Theorem
+    2.1 (reg_exists) proves that squareCroftonSup (tensorPow4 T k) / k converges to
+    regSquareCroftonSup T as k -> infinity via Fekete's lemma.
+    (3) Theorem 4.2 (general_Rd_reg_additive) uses finite direction sets dirs : Finset (Fin d -> R)
+    with nonnegative weights mu : (Fin d -> R) -> R (discretized Crofton measure) and proves
+    exact additivity on cut-rank-tight and full-dimension-tight tensors.
+    (4) Theorem 4.3 (laminar_zero_gap) covers arbitrary nonzero 4-partite tensors on single-cut
+    weights (c >= 0) and nonzero bipartite products bipartiteProd M01 M23 on any nonnegative
+    weight function w supported on the 5-cut laminar tree laminarTreeCuts = {{0}, {1}, {2}, {3},
+    {0, 1}}.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Edwin Jongsma"
+  notes: >-
+    No independent human peer refereeing has occurred. Two internal review activities were carried
+    out prior to publication: (1) manual author audit by Edwin Jongsma covering (a) the statement
+    and definition surface of Challenge.lean (verifying exact character-for-character equality of
+    all 25 theorem signatures and public definitions against Solution/Defs.lean and Solution.lean,
+    zero sorry in definitions, and deliberate sorry placeholders only in the 25 theorem bodies)
+    and (b) kernel verification of Solution.lean (zero sorry, zero warnings under
+    -DwarningAsError=true with six stylistic warning linters disabled in Solution/Part1..4.lean on
+    leanprover/lean4:v4.35.0-rc2, standard axioms only [propext, Quot.sound, Classical.choice],
+    and forbidden-token scan); and (2) local automated preflight and LLM-assisted adversarial
+    audit passes (schema validation, bijection, numerical/symbolic witness verification, and
+    4-surface parity checks).
+
+alignment:
+  namespace: "QTE"
+  statements:
+    - source: "Theorem 1.1 — Single-copy upper bound for Bmix"
+      lean: "QTE.bmix_single_copy_upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves squareCroftonSup Bmix <= 221 / 100 for the crossing-Bell superposition Bmix = |Phi+>_01 |Phi+>_23 + |Phi+>_12 |Phi+>_30."
+    - source: "Theorem 1.2 — Two-copy lower bound for Bmix tensorProd Bmix"
+      lean: "QTE.bmix_two_copy_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves 444 / 100 < squareCroftonSup (tensorProd Bmix Bmix)."
+    - source: "Theorem 1.3 — Refutation of single-copy crossing-cut tensor-product additivity"
+      lean: "QTE.bmix_refutes_single_copy_additivity"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutes universal single-copy additivity squareCroftonSup (tensorProd T U) = squareCroftonSup T + squareCroftonSup U over nonzero 4-partite tensors T, U (witnessed by Bmix tensorProd Bmix)."
+    - source: "Theorem 1.4 — Phase sensitivity between Bmix and BmixI"
+      lean: "QTE.bmixI_phase_sensitivity"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves squareCroftonSup Bmix < squareCroftonSup BmixI, where BmixI introduces a relative phase i between the horizontal and vertical Bell pairings."
+    - source: "Theorem 1.5 — Zero-gap cross-tensor catalysis between W4 and Bmix"
+      lean: "QTE.w4_bmix_catalysis"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves squareCroftonSup W4 + squareCroftonSup Bmix < squareCroftonSup (tensorProd W4 Bmix), showing strict single-copy catalysis even though W4 has zero self-regularization gap."
+    - source: "Theorem 1.6 — Exact regularized Crofton value of the 4-qubit W state W4"
+      lean: "QTE.w4_reg_exact"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves regSquareCroftonSup W4 = 4 * w1 * (2 - (3 / 4) * (log 3 / log 2)) + 2 * w2 for the non-rank-tight 4-qubit W state."
+    - source: "Theorem 1.7 — Strict regularized entanglement hierarchy across canonical 4-party states"
+      lean: "QTE.w4_reg_strict_hierarchy"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves 0 < regSquareCroftonSup W4 < regSquareCroftonSup (diagonal 4 2) < regSquareCroftonSup Bmix and regSquareCroftonSup (diagonal 4 2) < regSquareCroftonSup Cluster4 < regSquareCroftonSup AME43."
+    - source: "Theorem 1.8 — Certified QIT benchmark table of single-copy and regularized Crofton values"
+      lean: "QTE.qit_benchmark_table"
+      module: "Challenge"
+      status: "proved"
+      note: "Simultaneously certifies single-copy and regularized unit-square Crofton values and bounds for diagonal 4 2 (GHZ_4), Cluster4, AME43, W4, and Bmix."
+    - source: "Theorem 2.1 — Existence of the regularized unit-square Crofton limit"
+      lean: "QTE.reg_exists"
+      module: "Challenge"
+      status: "proved"
+      note: "For any nonzero 4-partite tensor T, proves Filter.Tendsto (fun k => squareCroftonSup (tensorPow4 T k) / k) atTop (nhds (regSquareCroftonSup T))."
+    - source: "Theorem 2.2 — Exact regularized value on diagonal GHZ_q tensors"
+      lean: "QTE.reg_diagonal"
+      module: "Challenge"
+      status: "proved"
+      note: "For every q >= 1, proves regSquareCroftonSup (diagonal 4 q) = 2 * log q / log 2."
+    - source: "Theorem 2.3 — SLOCC monotonicity of regularized Crofton entanglement"
+      lean: "QTE.reg_mono"
+      module: "Challenge"
+      status: "proved"
+      note: "For any 4-partite tensor T and local linear operators A with localFilterAct A T != 0, proves regSquareCroftonSup (localFilterAct A T) <= regSquareCroftonSup T."
+    - source: "Theorem 2.4 — Power homogeneity of regularized Crofton entanglement"
+      lean: "QTE.reg_pow"
+      module: "Challenge"
+      status: "proved"
+      note: "For every nonzero 4-partite tensor T and every m >= 1, proves regSquareCroftonSup (tensorPow4 T m) = m * regSquareCroftonSup T."
+    - source: "Theorem 2.5 — Superadditivity of regularized Crofton entanglement under tensor products"
+      lean: "QTE.reg_superadd"
+      module: "Challenge"
+      status: "proved"
+      note: "For all nonzero 4-partite tensors T and U, proves regSquareCroftonSup T + regSquareCroftonSup U <= regSquareCroftonSup (tensorProd T U)."
+    - source: "Theorem 2.6 — Regularized tensor-product additivity for cut-rank-tight tensors"
+      lean: "QTE.reg_add_of_rank_tight"
+      module: "Challenge"
+      status: "proved"
+      note: "For nonzero 4-partite tensors T and U satisfying squareCutRankBound T <= regSquareCroftonSup T and squareCutRankBound U <= regSquareCroftonSup U, proves regSquareCroftonSup (tensorProd T U) = regSquareCroftonSup T + regSquareCroftonSup U."
+    - source: "Theorem 2.7 — Regularized additivity with a diagonal GHZ_q right factor"
+      lean: "QTE.reg_add_diagonal_right"
+      module: "Challenge"
+      status: "proved"
+      note: "For a nonzero 4-partite tensor T with squareCutRankBound T <= regSquareCroftonSup T and any q >= 1, proves regSquareCroftonSup (tensorProd T (diagonal 4 q)) = regSquareCroftonSup T + regSquareCroftonSup (diagonal 4 q)."
+    - source: "Theorem 2.8 — Direct-sum log-sum-exp lower bound"
+      lean: "QTE.reg_directSum_lse"
+      module: "Challenge"
+      status: "proved"
+      note: "For all nonzero 4-partite tensors T1 and T2, proves 2^(regSquareCroftonSup T1 / 2) + 2^(regSquareCroftonSup T2 / 2) <= 2^(regSquareCroftonSup (directSum T1 T2) / 2)."
+    - source: "Theorem 3.1 — Regularized upper bound for W4 tensorProd U via cut-rank factorization"
+      lean: "QTE.w4_tensorProd_le"
+      module: "Challenge"
+      status: "proved"
+      note: "For any nonzero 4-partite tensor U with HasCutRank U {0, 1} r01 (r01 >= 1) and HasCutRank U {1, 2} r12 (r12 >= 1), bounds regSquareCroftonSup (tensorProd W4 U) <= regSquareCroftonSup W4 + (1 - sqrt 2 / 2) * sum_s log_2(dU s) + (sqrt 2 - 1) * (log_2 r01 + log_2 r12)."
+    - source: "Theorem 3.2 — Exact regularized additivity of W4 tensorProd U for 1-body full-dimension-tight, 2-body cut-rank-tight U"
+      lean: "QTE.w4_tensorProd_add_of_rank_tight"
+      module: "Challenge"
+      status: "proved"
+      note: "For any nonzero 4-partite tensor U with HasCutRank U {0, 1} r01 (r01 >= 1) and HasCutRank U {1, 2} r12 (r12 >= 1) whose ambient 1-body-dimension and 2-body-cut-rank bound (hU_tight) is <= regSquareCroftonSup U, proves regSquareCroftonSup (tensorProd W4 U) = regSquareCroftonSup W4 + regSquareCroftonSup U (beyond the rank-tight locus since W4 is non-rank-tight)."
+    - source: "Theorem 3.3 — Exact direct-sum additivity of regZeta on crossing diagonal Bell pairs D02 directSum D13"
+      lean: "QTE.regZeta_D02_directSum_D13"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves regZeta (directSum D02 D13) = regZeta D02 + regZeta D13."
+    - source: "Theorem 3.4 — Exact direct-sum additivity of regZeta on D02q q directSum D13q q for all q >= 1"
+      lean: "QTE.regZeta_D02q_directSum_D13q"
+      module: "Challenge"
+      status: "proved"
+      note: "For every q >= 1, proves regZeta (directSum (D02q q) (D13q q)) = regZeta (D02q q) + regZeta (D13q q) together with exact closed forms regSquareCroftonSup (D02q q) = regSquareCroftonSup (D13q q) = sqrt 2 * log_2 q and regSquareCroftonSup (directSum (D02q q) (D13q q)) = 2 + sqrt 2 * log_2 q."
+    - source: "Theorem 3.5 — Non-trivial sub-naive regularized upper bound on crossing edge-Bell direct sum E01 directSum E12"
+      lean: "QTE.regCrofton_E01_directSum_E12_le"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves regSquareCroftonSup (directSum E01 E12) <= 9 * (1 - sqrt 2 / 2) + 2 * (3 * sqrt 2 / 2 - 2) * (log 3 / log 2) (approx. 3.020615, leaving a 0.020615-bit gap above the numerical target 3.000000)."
+    - source: "Theorem 3.6 — Strict improvement over naive cut-rank bound on E01 directSum E12"
+      lean: "QTE.regCrofton_E01_directSum_E12_lt_naive"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves regSquareCroftonSup (directSum E01 E12) < (1 - sqrt 2 / 2) * (3 + 2 * (log 3 / log 2)) + 2 * (sqrt 2 - 1) * (log 3 / log 2)."
+    - source: "Theorem 4.1 — Crofton-vs-Ryu-Takayanagi min-cut comparison, AME43 saturation, and H-bridge separation"
+      lean: "QTE.crofton_le_rt_mincut"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves: (1) for every finite 4-boundary tensor network N with injective boundary map and nonzero contraction, both squareCroftonSup and regSquareCroftonSup are <= rtCroftonBound N hinj and rtMinCutArea minimizes rtCutArea over homologous bulk cuts; (2) ame43Net saturates the bound at 2 * sqrt 2 * log_2 3; (3) hbridgeNet has strict bulk bottleneck separation rtMinCutArea < rtCutArea (image bdry) on {0, 1}."
+    - source: "Theorem 4.2 — General R^d Euclidean Crofton regularization, superadditivity, and rank/dimension-tight additivity"
+      lean: "QTE.general_Rd_reg_additive"
+      module: "Challenge"
+      status: "proved"
+      note: "For any finite placement x : Fin N -> (Fin d -> R), finite direction set dirs, and nonnegative weights mu on dirs, and for all nonzero tensors T, U: proves convergence of regCroftonSupRd, cutRankBoundRd upper bound, power homogeneity, superadditivity, exact additivity on cut-rank-tight and full-dimension-tight tensors, exact diagonal evaluation for q >= 1, and unit-square total mean width 2."
+    - source: "Theorem 4.3 — Laminar zero-gap and single-copy additivity benchmark"
+      lean: "QTE.laminar_zero_gap"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves zero regularization gap (weightedCutSup = regWeightedCutSup = weightedCutRankBound) and single-copy tensor-product additivity: (1) for arbitrary nonzero 4-partite tensors on any single-cut weight singleCutWeight k c (c >= 0), and (2) for nonzero bipartite product tensors bipartiteProd M01 M23 on any nonnegative weight function w supported on the 5-cut laminar tree laminarTreeCuts (noting M01 tensorProd M23 also saturates the crossing-cut square at single copy)."
+
+acknowledgements: >-
+  Built with Lean 4 (v4.35.0-rc2) and Mathlib. Author contact: Edwin Jongsma
+  (marvin@dionyziuz.com).
