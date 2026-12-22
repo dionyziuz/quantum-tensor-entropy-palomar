@@ -1,5 +1,7 @@
 # Quantum Tensor Entropy (`QTE`): Regularized Crofton Entanglement, Geometric Superadditivity, and Finite Holographic Bounds
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000047.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000047)
+
 **Author:** Edwin Jongsma  
 **Stack:** 100% standalone Lean 4 (`v4.35.0-rc2`) + Mathlib (`0 sorry` in `Solution.lean`, zero external Lean imports, standard axioms `[propext, Quot.sound, Classical.choice]` only).
 
