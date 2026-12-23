@@ -844,7 +844,7 @@ All 25 formal theorem statements (Theorems~\ref{thm:1.1}--\ref{thm:4.3}) are for
 \]
 
 \paragraph{Verification, AI-Assistance, and Review Scope.}
-We state the verification boundary transparently: the Lean~4 kernel machine-checks only the 25 formal theorem statements in \texttt{Challenge.lean} / \texttt{Solution.lean} listed in Table~\ref{tab:alignment} (together with four public auxiliary well-formedness lemmas in \texttt{Solution/Defs.lean}); it does not check the informal prose, literature comparisons, open conjectures, or numerical benchmarks in Section~\ref{sec:numerical}. Large language model (LLM) tools were used under human supervision during exploratory Lean~4 proof engineering, numerical verification, and manuscript auditing, with all formal proofs independently verified by the Lean~4 kernel. Furthermore, \textbf{no independent human peer refereeing has occurred} on either the manuscript or the formalization; all quality assurance to date consists of manual author audit and automated verification checks.
+We state the verification boundary transparently: the Lean~4 kernel machine-checks only the 25 formal theorem statements in \texttt{Challenge.lean} / \texttt{Solution.lean} listed in Table~\ref{tab:alignment} (together with four public auxiliary well-formedness lemmas in \texttt{Solution/Defs.lean}); it does not check the informal prose, literature comparisons, open conjectures, or numerical benchmarks in Section~\ref{sec:numerical}. Large language model (LLM) tools were used under human supervision during exploratory Lean~4 proof engineering, numerical verification, and manuscript auditing (in the broader paradigm of AI-driven formal proof search in Lean~4~\cite{tsoukalas2026}), with all formal proofs independently verified by the Lean~4 kernel. Furthermore, \textbf{no independent human peer refereeing has occurred} on either the manuscript or the formalization; all quality assurance to date consists of manual author audit and automated verification checks.
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -1157,6 +1157,12 @@ Hexagon Math,
 \emph{Shared-label prices in the asymptotic spectrum of tensors} (and companion note on tree metrics on wires),
 Preprint, December 2026, \texttt{hexagon:2612.01168v1},
 \url{https://hexagonmath.org}.
+
+\bibitem{tsoukalas2026}
+G.~Tsoukalas \emph{et al.} (Google DeepMind),
+\emph{Advancing Mathematics Research with AI-Driven Formal Proof Search},
+Preprint (May 2026),
+\texttt{arXiv:2605.22763v1}.
 
 \end{thebibliography}
 }
